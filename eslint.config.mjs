@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
+    // Same globs Next registers the jsx-a11y plugin for; without this, files
+    // outside them (e.g. *.cjs) crash with "could not find plugin jsx-a11y".
+    files: ['**/*.{js,jsx,mjs,ts,tsx,mts,cts}'],
     rules: {
       ...jsxA11yRecommendedRules,
       // Keep Next's Image in the alt-text rule (recommended resets the Next override)
@@ -36,6 +39,8 @@ const eslintConfig = defineConfig([
     'out/**',
     'build/**',
     'next-env.d.ts',
+    // Git-ignored personal scratch files
+    '.local/**',
   ]),
 ]);
 
