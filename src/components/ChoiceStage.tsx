@@ -77,10 +77,10 @@ export default function ChoiceStage() {
               interactive={selectedPill !== 'red'}
             />
             <div className="text-center space-y-2">
-              <p className="text-xl sm:text-2xl md:text-3xl font-semibold text-gray-300">
+              <p className="text-xl sm:text-2xl md:text-3xl leading-[1.6] font-semibold text-gray-300">
                 {t('blue.label')}
               </p>
-              <p className="text-sm md:text-base lg:text-lg text-gray-400 max-w-xs">
+              <p className="text-sm md:text-base lg:text-lg leading-[1.6] text-gray-400 max-w-xs">
                 {t('blue.description')}
               </p>
             </div>
@@ -95,10 +95,10 @@ export default function ChoiceStage() {
               interactive={selectedPill !== 'blue'}
             />
             <div className="text-center space-y-2">
-              <p className="text-xl sm:text-2xl md:text-3xl font-semibold text-gray-300">
+              <p className="text-xl sm:text-2xl md:text-3xl leading-[1.6] font-semibold text-gray-300">
                 {t('red.label')}
               </p>
-              <p className="text-sm md:text-base lg:text-lg text-gray-400 max-w-xs">
+              <p className="text-sm md:text-base lg:text-lg leading-[1.6] text-gray-400 max-w-xs">
                 {t('red.description')}
               </p>
             </div>
