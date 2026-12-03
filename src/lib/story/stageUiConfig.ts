@@ -128,9 +128,16 @@ export interface StageExternalLinkConfig {
   afterLinkKey?: string;
 }
 
+export interface StageStepVideoConfig {
+  /** Path under `public/` (e.g. `/videos/clip.mp4`). */
+  src: string;
+}
+
 export interface StageStepConfig {
   id: StepId;
   textKey?: string;
+  /** Inline video for this step, shown above the next interaction. */
+  video?: StageStepVideoConfig;
   /**
    * Answer choices for this step. When omitted or empty, the step uses the
    * red next pill instead (typical for a final reflection / continue step).
@@ -561,7 +568,10 @@ export const stageConfig: Record<Stage, StageConfig> = {
           { id: AnswerId.NO, labelKey: 'options.no' },
         ],
       },
-      { id: WantToSeeThemStepId.Watch },
+      {
+        id: WantToSeeThemStepId.Watch,
+        video: { src: '/videos/want-to-see-them.mp4' },
+      },
       { id: WantToSeeThemStepId.Decline },
     ],
     body: {

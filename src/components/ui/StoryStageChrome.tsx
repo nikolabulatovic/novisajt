@@ -41,6 +41,7 @@ import ContentContainer from './ContentContainer';
 import FeedbackFormLink from './FeedbackFormLink';
 import PageContainer from './PageContainer';
 import StageTextSurface from './StageTextSurface';
+import StageVideo from './StageVideo';
 import StoryStageNextInteraction from './StoryStageNextInteraction';
 
 const ANSWER_SHELL_STACK_GAP: Record<'sm' | 'md' | 'lg', string> = {
@@ -53,6 +54,8 @@ type MessageStep = {
   id: string;
   text?: AnimatedTextBlock | StoryTextItem[];
   warning?: string;
+  /** Accessible name for the step's video (see `StageStepConfig.video`). */
+  videoLabel?: string;
 };
 
 function hasBodyCopy(
@@ -233,6 +236,13 @@ export default function StoryStageChrome({ stage }: StoryStageChromeProps) {
             </p>
           ) : null}
         </StageTextSurface>
+      ) : null}
+      {activeStepConfig?.video ? (
+        <StageVideo
+          key={activeStepConfig.video.src}
+          src={activeStepConfig.video.src}
+          label={activeMessageStep?.videoLabel ?? ''}
+        />
       ) : null}
       <StoryStageNextInteraction
         stage={stage}
