@@ -27,8 +27,10 @@ import {
 } from '@/src/lib/ui/answerChoiceInteraction';
 
 import {
+  STORY_STAGE_STACK_GAP_CLASS,
   STORY_STAGE_SURFACE_FRAME_CLASS,
   STORY_STAGE_TEXT_PADDING_CLASS,
+  STORY_STAGE_TEXT_TONE_CLASS,
 } from '../constants/storyStageTokens';
 import GenderModal, { type GenderModalChoice } from './GenderModal';
 import AnimatedText from './ui/AnimatedText';
@@ -114,6 +116,7 @@ export default function RedPillIntro() {
     ? mapLocalizedAnswerOptions(cfg.answerOptions, t)
     : [];
   const backgroundImage = useResolvedBackgroundImage(cfg.backgroundImage);
+  const contentSpacing = ui?.contentSpacing ?? DEFAULT_STORY_UI.contentSpacing;
 
   return (
     <div key={StageId.Intro} className="h-full w-full min-h-0">
@@ -129,11 +132,9 @@ export default function RedPillIntro() {
         }
         scrollMode={cfg.scrollMode ?? DEFAULT_STAGE_SHELL.scrollMode}
       >
-        <ContentContainer
-          spacing={ui?.contentSpacing ?? DEFAULT_STORY_UI.contentSpacing}
-        >
+        <ContentContainer spacing={contentSpacing}>
           <div
-            className={`space-y-8 ${answerChoiceShellFadeOnlyClassName(
+            className={`${STORY_STAGE_STACK_GAP_CLASS[contentSpacing]} ${answerChoiceShellFadeOnlyClassName(
               answerShellState.isTransitioning,
               answerShellState.showContent,
             )}`}
@@ -161,6 +162,15 @@ export default function RedPillIntro() {
                 }
                 textSize={body?.textSize ?? DEFAULT_STAGE_BODY.textSize}
                 alignment={body?.alignment ?? DEFAULT_STAGE_BODY.alignment}
+                wordTransitionDuration={
+                  body?.wordTransitionDuration ??
+                  DEFAULT_STAGE_BODY.wordTransitionDuration
+                }
+                className={
+                  STORY_STAGE_TEXT_TONE_CLASS[
+                    body?.textTone ?? DEFAULT_STAGE_BODY.textTone
+                  ]
+                }
                 onComplete={revealAnswers}
               />
             </StageTextSurface>

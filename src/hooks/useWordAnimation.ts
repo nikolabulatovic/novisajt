@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { DEFAULT_STAGE_BODY } from '@/src/lib/story/stageUiConfig';
+
 interface UseWordAnimationOptions {
   text: string | string[];
   speed?: number; // ms per word or char
@@ -12,8 +14,8 @@ interface UseWordAnimationOptions {
 
 export function useWordAnimation({
   text,
-  speed = 120,
-  delayAfterComplete = 1000,
+  speed = DEFAULT_STAGE_BODY.speed,
+  delayAfterComplete = DEFAULT_STAGE_BODY.delayAfterComplete,
   onComplete,
   mode = 'word',
   instant = false,

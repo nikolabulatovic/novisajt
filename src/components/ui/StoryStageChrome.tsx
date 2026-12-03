@@ -32,6 +32,7 @@ import {
 } from '@/src/lib/ui/answerChoiceInteraction';
 
 import {
+  STORY_STAGE_STACK_GAP_CLASS,
   STORY_STAGE_SURFACE_FRAME_CLASS,
   STORY_STAGE_TEXT_PADDING_CLASS,
   STORY_STAGE_TEXT_TONE_CLASS,
@@ -43,12 +44,6 @@ import PageContainer from './PageContainer';
 import StageTextSurface from './StageTextSurface';
 import StageVideo from './StageVideo';
 import StoryStageNextInteraction from './StoryStageNextInteraction';
-
-const ANSWER_SHELL_STACK_GAP: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'space-y-4',
-  md: 'space-y-8',
-  lg: 'space-y-10',
-};
 
 type MessageStep = {
   id: string;
@@ -177,7 +172,7 @@ export default function StoryStageChrome({ stage }: StoryStageChromeProps) {
   const backgroundImagePositionMd = cfg.backgroundPositionMd;
   const backgroundImagePositionSm = cfg.backgroundPositionSm;
 
-  const stackGapClass = ANSWER_SHELL_STACK_GAP[contentSpacing];
+  const stackGapClass = STORY_STAGE_STACK_GAP_CLASS[contentSpacing];
 
   const storyBody = (
     <>
@@ -228,9 +223,9 @@ export default function StoryStageChrome({ stage }: StoryStageChromeProps) {
           />
           {stepWarning ? (
             <p
-              className={`mt-4 text-center text-sm sm:text-base md:text-lg font-light text-gray-400 transition-opacity duration-500 ${
-                nextInteraction ? 'opacity-100' : 'opacity-0'
-              }`}
+              className={`mt-4 text-center text-sm sm:text-base md:text-lg font-light text-gray-400 ${
+                skipPacing ? '' : 'transition-opacity duration-500'
+              } ${nextInteraction ? 'opacity-100' : 'opacity-0'}`}
             >
               {stepWarning}
             </p>

@@ -22,12 +22,16 @@ export const NEXT_LABEL = 'next';
 
 /**
  * How narrative text sits on the stage background (forks tune per stage in this file).
- * - `panel` — frosted `GlassPanel` (default when omitted).
+ * - `none` — plain text on the image (default when omitted).
  * - `backdrop` — gradient `TextBackdrop` + text (no glass card).
- * - `none` — plain text on the image.
+ * - `panel` — frosted `GlassPanel`.
  */
 export type StageTextSurfaceMode = 'backdrop' | 'panel' | 'none';
-export type StoryStageTextPadding = 'default' | 'intro' | 'explanation';
+export type StoryStageTextPadding =
+  | 'default'
+  | 'intro'
+  | 'explanation'
+  | 'spacious';
 export type StoryStageSurfaceFrame = 'default' | 'inset-compact';
 /** Body copy tone over the stage. Defaults to {@link DEFAULT_STAGE_BODY.textTone}. */
 export type StoryStageTextTone = 'light' | 'dark';
@@ -73,7 +77,7 @@ export interface StageBodyAnimatedText {
  */
 export const DEFAULT_STAGE_BODY = {
   speed: 120,
-  delayAfterComplete: 1000,
+  delayAfterComplete: 800,
   textKey: 'text',
   textSize: 'md' as const,
   alignment: 'center' as const,
@@ -190,8 +194,8 @@ interface BaseStageConfig {
   backgroundPositionSm?: string;
   gradientOverlayClasses?: string[]; // Extra gradient overlay divs to replicate in PillTransitionLayer so transition end matches page start
   /**
-   * Text chrome for this stage. Defaults to `panel` (frosted glass) when omitted.
-   * `backdrop` = gradient vignette; `none` = raw text on the image.
+   * Text chrome for this stage. Defaults to `none` (raw text on the image) when omitted.
+   * `backdrop` = gradient vignette; `panel` = frosted glass.
    */
   textSurface?: StageTextSurfaceMode;
   /** Used when `textSurface` is `panel`. Defaults to `dark`. */
@@ -352,6 +356,14 @@ export function resolveBackgroundPosition(
   return fallback;
 }
 
+/** Shared by VeganChallenge and its health-branch copy, HealthVeganChallenge. */
+const VEGAN_CHALLENGE_LINK: StageExternalLinkConfig = {
+  href: 'https://utm.io/Veganizazov',
+  labelKey: 'linkLabel',
+  imageSrc: '/images/vegan-challenge-logo.png',
+  afterLinkKey: 'afterLink',
+};
+
 export const stageConfig: Record<Stage, StageConfig> = {
   [StageId.Choice]: {
     backgroundImage: stageBackground(StageId.Choice, 'webp'),
@@ -367,7 +379,7 @@ export const stageConfig: Record<Stage, StageConfig> = {
       { id: AnswerId.SKIP_GENDER, labelKey: 'options.ratherNot' },
     ],
     additionalUiConfig: {
-      contentSpacing: 'sm',
+      contentSpacing: 'md',
       textSurfaceFrame: 'inset-compact',
       textPadding: 'intro',
     },
@@ -468,9 +480,6 @@ export const stageConfig: Record<Stage, StageConfig> = {
     backgroundPositionSm: '56% center',
     opacity: 0.5,
     nextInteraction: 'none',
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.PersonalQuestion]: {
     backgroundImage: stageBackground(StageId.PersonalQuestion, {
@@ -525,6 +534,7 @@ export const stageConfig: Record<Stage, StageConfig> = {
     opacity: 0.7,
     textSurface: 'backdrop',
     additionalUiConfig: {
+      textPadding: 'spacious',
       backdropOpacity: 0.2,
       backdropFade: 0.1,
     },
@@ -574,9 +584,6 @@ export const stageConfig: Record<Stage, StageConfig> = {
       },
       { id: WantToSeeThemStepId.Decline },
     ],
-    body: {
-      textSize: 'xl',
-    },
   },
   [StageId.RootOfTheProblem]: {
     backgroundImage: stageBackground(StageId.RootOfTheProblem),
@@ -627,17 +634,11 @@ export const stageConfig: Record<Stage, StageConfig> = {
       { id: 'ACCEPT', labelKey: 'options.accept' },
       { id: 'REJECT', labelKey: 'options.reject' },
     ],
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.DishonestSelfOwnership]: {
     backgroundImage: stageBackground(StageId.DishonestSelfOwnership),
     opacity: 0.5,
     nextInteraction: 'none',
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.FromTheWild]: {
     backgroundImage: stageBackground(StageId.FromTheWild),
@@ -722,6 +723,11 @@ export const stageConfig: Record<Stage, StageConfig> = {
   [StageId.AdditionalResources]: {
     backgroundImage: stageBackground(StageId.AdditionalResources, 'webp'),
     opacity: 0.55,
+    additionalUiConfig: {
+      maxWidth: '4xl',
+      contentSpacing: 'md',
+      textPadding: 'explanation',
+    },
     nextInteraction: 'answer',
     answerOptions: [
       { id: 'ACCEPT', labelKey: 'options.accept' },
@@ -737,22 +743,11 @@ export const stageConfig: Record<Stage, StageConfig> = {
       { id: AnswerId.YES, labelKey: 'options.yes' },
       { id: AnswerId.NO, labelKey: 'options.no' },
     ],
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   // Copy of the Vegan Challenge stage.
   [StageId.HealthVeganChallenge]: {
     nextInteraction: 'external-link',
-    externalLink: {
-      href: 'https://utm.io/Veganizazov',
-      labelKey: 'linkLabel',
-      imageSrc: '/images/vegan-challenge-logo.png',
-      afterLinkKey: 'afterLink',
-    },
-    body: {
-      delayAfterComplete: 800,
-    },
+    externalLink: VEGAN_CHALLENGE_LINK,
   },
   [StageId.SolutionChoice]: {
     backgroundImage: stageBackground(StageId.SolutionChoice),
@@ -791,9 +786,6 @@ export const stageConfig: Record<Stage, StageConfig> = {
       backdropFade: 0.1,
     },
     nextInteraction: 'none',
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.AlignBehaviour]: {
     backgroundImage: stageBackground(StageId.AlignBehaviour),
@@ -811,9 +803,6 @@ export const stageConfig: Record<Stage, StageConfig> = {
       { id: AnswerId.YES, labelKey: 'options.yes' },
       { id: AnswerId.NO, labelKey: 'options.no' },
     ],
-    body: {
-      textSize: 'md',
-    },
   },
   [StageId.FittingInSociety]: {
     backgroundImage: stageBackground(StageId.FittingInSociety),
@@ -828,19 +817,17 @@ export const stageConfig: Record<Stage, StageConfig> = {
       { id: AnswerId.YES, labelKey: 'options.yes' },
       { id: AnswerId.NO, labelKey: 'options.no' },
     ],
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.VeganismPrinciple]: {
     nextInteraction: 'pill',
   },
   [StageId.StayComfortable]: {
-    // Shared with Choice — first stage owns the file
-    backgroundImage: stageBackground(StageId.Choice, 'webp'),
-    opacity: 0.3,
+    // Plain black screen — no background image.
     nextInteraction: 'none',
     showFeedbackFormLink: false,
+    body: {
+      textSize: 'lg',
+    },
   },
   [StageId.WouldYouLikeToBe]: {
     backgroundImage: stageBackground(StageId.WouldYouLikeToBe),
@@ -857,11 +844,8 @@ export const stageConfig: Record<Stage, StageConfig> = {
     },
   },
   [StageId.RecognizingInjustice]: {
-    opacity: 0.5,
+    // No dedicated background yet
     nextInteraction: 'none',
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.ApatheticStance]: {
     backgroundImage: stageBackground(StageId.ApatheticStance, {
@@ -869,9 +853,6 @@ export const stageConfig: Record<Stage, StageConfig> = {
     }),
     opacity: 0.4,
     nextInteraction: 'none',
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.NotAcceptingHealth]: {
     backgroundImage: stageBackground(StageId.NotAcceptingHealth, {
@@ -879,9 +860,6 @@ export const stageConfig: Record<Stage, StageConfig> = {
     }),
     opacity: 0.5,
     nextInteraction: 'none',
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.Excuse]: {
     backgroundImage: {
@@ -906,17 +884,11 @@ export const stageConfig: Record<Stage, StageConfig> = {
       { id: 'NOT_RESPONSIBLE', labelKey: 'options.notResponsible' },
       { id: 'NOT_IN_THEIR_PLACE', labelKey: 'options.notInTheirPlace' },
     ],
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.NotThreatened]: {
     backgroundImage: stageBackground(StageId.NotThreatened),
     opacity: 0.5,
     nextInteraction: 'none',
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.YouAreResponsible]: {
     backgroundImage: stageBackground(StageId.YouAreResponsible),
@@ -926,9 +898,6 @@ export const stageConfig: Record<Stage, StageConfig> = {
       { id: 'ACCEPT', labelKey: 'options.accept' },
       { id: 'REJECT', labelKey: 'options.reject' },
     ],
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.CognitiveDissonance]: {
     nextInteraction: 'answer',
@@ -974,22 +943,11 @@ export const stageConfig: Record<Stage, StageConfig> = {
         ],
       },
     ],
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.VeganChallenge]: {
     // No dedicated background yet
     nextInteraction: 'external-link',
-    externalLink: {
-      href: 'https://utm.io/Veganizazov',
-      labelKey: 'linkLabel',
-      imageSrc: '/images/vegan-challenge-logo.png',
-      afterLinkKey: 'afterLink',
-    },
-    body: {
-      delayAfterComplete: 800,
-    },
+    externalLink: VEGAN_CHALLENGE_LINK,
   },
   [StageId.ActResponsibly]: {
     nextInteraction: 'answer',
@@ -997,17 +955,11 @@ export const stageConfig: Record<Stage, StageConfig> = {
       { id: 'YES', labelKey: 'options.yes' },
       { id: 'NO', labelKey: 'options.no' },
     ],
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.NotWhoYouThink]: {
     backgroundImage: stageBackground(StageId.NotWhoYouThink),
     opacity: 0.5,
     nextInteraction: 'none',
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.AvoidingResponsibility]: {
     backgroundImage: stageBackground(StageId.AvoidingResponsibility, {
@@ -1020,17 +972,11 @@ export const stageConfig: Record<Stage, StageConfig> = {
       backdropFade: 0.1,
     },
     nextInteraction: 'none',
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.OkWithInjustice]: {
     backgroundImage: stageBackground(StageId.OkWithInjustice),
     opacity: 0.5,
     nextInteraction: 'none',
-    body: {
-      delayAfterComplete: 800,
-    },
   },
   [StageId.RighteousChoice]: {
     backgroundImage: stageBackground(StageId.RighteousChoice),
@@ -1040,7 +986,6 @@ export const stageConfig: Record<Stage, StageConfig> = {
     nextInteraction: 'pill',
     pillTransitionOverlayColor: 'white',
     body: {
-      delayAfterComplete: 800,
       textTone: 'dark',
     },
     additionalUiConfig: {
@@ -1058,9 +1003,6 @@ export const stageConfig: Record<Stage, StageConfig> = {
     textSurface: 'backdrop',
     nextInteraction: 'pill',
     pillTransitionOverlayColor: 'white',
-    body: {
-      delayAfterComplete: 800,
-    },
     additionalUiConfig: {
       maxWidth: '3xl',
       backdropColor: '#ffffff',

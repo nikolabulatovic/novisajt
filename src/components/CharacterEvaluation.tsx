@@ -2,6 +2,7 @@
 
 import { MouseEvent, useEffect, useRef, useState } from 'react';
 
+import { STORY_STAGE_TEXT_SIZE_CLASS } from '@/src/constants/storyStageTokens';
 import { useGpuEffects } from '@/src/contexts/GpuEffectsContext';
 import {
   CharacterEvaluationStepId,
@@ -17,7 +18,10 @@ import { useScheduledTimeouts } from '@/src/hooks/useScheduledTimeouts';
 import { useSkipStoryPacing } from '@/src/hooks/useSkipStoryPacing';
 import type { GenderedContent } from '@/src/lib/gender';
 import { resolveGenderedString } from '@/src/lib/gender';
-import { stageConfig } from '@/src/lib/story/stageUiConfig';
+import {
+  DEFAULT_STAGE_SHELL,
+  stageConfig,
+} from '@/src/lib/story/stageUiConfig';
 import {
   answerChoiceShellClassName,
   scheduleAnswerChoiceExit,
@@ -38,6 +42,9 @@ interface EvaluationQuestion {
   question: string;
   options: EvaluationOption[];
 }
+
+/** Hold after the last answer's exit before leaving the evaluation. */
+const FINAL_ANSWER_HOLD_MS = 1500;
 
 const EVALUATION_STEP_IDS: StepId[] = [
   CharacterEvaluationStepId.Q1,
@@ -111,7 +118,7 @@ export default function CharacterEvaluation() {
       } else {
         schedule(() => {
           completeStage(StageId.Evaluation, newAnswers);
-        }, 1500);
+        }, FINAL_ANSWER_HOLD_MS);
       }
     };
 
@@ -134,8 +141,11 @@ export default function CharacterEvaluation() {
     );
   };
 
-  const { backgroundImage: backgroundImageConfig, opacity = 0.8 } =
-    stageConfig[StageId.Evaluation];
+  const {
+    backgroundImage: backgroundImageConfig,
+    opacity = DEFAULT_STAGE_SHELL.opacity,
+    gradientOverlayClasses = [],
+  } = stageConfig[StageId.Evaluation];
   const backgroundImage = useResolvedBackgroundImage(backgroundImageConfig);
 
   return (
@@ -160,8 +170,12 @@ export default function CharacterEvaluation() {
         </div>
       )}
 
-      <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60" />
-      <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-r from-transparent via-black/20 to-transparent" />
+      {/* Same overlays the pill transition paints, so its last frame matches. */}
+      <div className="pointer-events-none fixed inset-0 z-0">
+        {gradientOverlayClasses.map((overlayClassName) => (
+          <div key={overlayClassName} className={overlayClassName} />
+        ))}
+      </div>
 
       <div className="relative z-10 flex min-h-full w-full items-center justify-center p-4 md:p-8">
         <div className="max-w-4xl mx-auto w-full">
@@ -183,7 +197,9 @@ export default function CharacterEvaluation() {
               }
             >
               <div className="relative">
-                <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light text-gray-200 leading-relaxed max-w-3xl mx-auto relative z-10 drop-shadow-lg">
+                <h1
+                  className={`${STORY_STAGE_TEXT_SIZE_CLASS.lg} text-gray-200 leading-relaxed max-w-3xl mx-auto relative z-10 drop-shadow-lg`}
+                >
                   {questions[currentQuestion].question}
                 </h1>
                 {allowsHeavyEffects && (

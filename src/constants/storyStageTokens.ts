@@ -24,6 +24,14 @@ export const STORY_STAGE_TEXT_PADDING_CLASS: Record<
   default: 'relative p-6',
   intro: 'p-8 md:p-12',
   explanation: 'px-4 py-4 md:px-6 md:py-6',
+  spacious: 'relative p-6 md:p-16',
+};
+
+/** Gap between body copy and the next interaction, keyed by `contentSpacing`. */
+export const STORY_STAGE_STACK_GAP_CLASS: Record<'sm' | 'md' | 'lg', string> = {
+  sm: 'space-y-4',
+  md: 'space-y-8',
+  lg: 'space-y-10',
 };
 
 export const STORY_STAGE_SURFACE_FRAME_CLASS: Record<

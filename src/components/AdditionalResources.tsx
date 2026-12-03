@@ -2,12 +2,18 @@
 
 import { useTranslations } from 'next-intl';
 
+import {
+  STORY_STAGE_TEXT_PADDING_CLASS,
+  STORY_STAGE_TEXT_SIZE_CLASS,
+} from '@/src/constants/storyStageTokens';
 import { StageId } from '@/src/contexts/NavigationContext';
 import { useStoryFlow } from '@/src/contexts/StoryFlowContext';
 import { useResolvedBackgroundImage } from '@/src/hooks/useResolvedBackgroundImage';
 import { mapLocalizedAnswerOptions } from '@/src/lib/mapLocalizedAnswerOptions';
 import {
+  DEFAULT_STAGE_BODY,
   DEFAULT_STAGE_SHELL,
+  DEFAULT_STORY_UI,
   stageConfig,
 } from '@/src/lib/story/stageUiConfig';
 
@@ -23,7 +29,11 @@ export default function AdditionalResources() {
   const t = useTranslations(StageId.AdditionalResources);
   const { completeStage } = useStoryFlow();
   const stageCfg = stageConfig[StageId.AdditionalResources];
-  const { backgroundImage: backgroundImageConfig, opacity = 0.8 } = stageCfg;
+  const {
+    backgroundImage: backgroundImageConfig,
+    opacity = DEFAULT_STAGE_SHELL.opacity,
+  } = stageCfg;
+  const ui = stageCfg.additionalUiConfig;
   const backgroundImage = useResolvedBackgroundImage(backgroundImageConfig);
   const items = t.raw('items') as ResourceAccordionItem[];
 
@@ -31,15 +41,27 @@ export default function AdditionalResources() {
     <PageContainer
       backgroundImage={backgroundImage}
       backgroundImageOpacity={opacity}
-      maxWidth="4xl"
+      maxWidth={ui?.maxWidth ?? DEFAULT_STORY_UI.maxWidth}
       scrollMode={stageCfg.scrollMode ?? DEFAULT_STAGE_SHELL.scrollMode}
     >
-      <ContentContainer spacing="md">
+      <ContentContainer
+        spacing={ui?.contentSpacing ?? DEFAULT_STORY_UI.contentSpacing}
+      >
         <StageTextSurface
           stage={StageId.AdditionalResources}
-          contentClassName="px-5 py-4 md:px-8 md:py-6"
+          contentClassName={
+            STORY_STAGE_TEXT_PADDING_CLASS[
+              ui?.textPadding ?? DEFAULT_STORY_UI.textPadding
+            ]
+          }
         >
-          <p className="text-center text-xl font-medium leading-relaxed text-gray-200 md:text-2xl">
+          <p
+            className={`text-center ${
+              STORY_STAGE_TEXT_SIZE_CLASS[
+                stageCfg.body?.textSize ?? DEFAULT_STAGE_BODY.textSize
+              ]
+            } font-medium leading-relaxed text-gray-200`}
+          >
             {t('intro')}
           </p>
         </StageTextSurface>
