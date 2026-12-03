@@ -79,7 +79,7 @@ export default function ResourceAccordion({
                   {item.quotes.map((quote) => (
                     <blockquote
                       key={quote}
-                      className="border-l-2 border-gray-500/60 pl-4 text-sm font-light italic leading-relaxed text-gray-300 md:text-base"
+                      className="border-l-2 border-gray-500/60 pl-4 text-base font-light italic leading-relaxed text-gray-300 md:text-lg"
                     >
                       {quote}
                     </blockquote>
@@ -88,7 +88,7 @@ export default function ResourceAccordion({
                     href={item.linkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block text-sm text-red-400 underline decoration-red-400/40 underline-offset-4 transition-colors hover:text-red-300 hover:decoration-red-300/60 md:text-base"
+                    className="inline-block text-base text-red-400 underline decoration-red-400/40 underline-offset-4 transition-colors hover:text-red-300 hover:decoration-red-300/60 md:text-lg"
                   >
                     {linkLabel}
                   </a>
