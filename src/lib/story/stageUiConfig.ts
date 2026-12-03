@@ -757,6 +757,8 @@ export const stageConfig: Record<Stage, StageConfig> = {
     },
   },
   [StageId.AlignBehaviour]: {
+    backgroundImage: stageBackground(StageId.AlignBehaviour),
+    opacity: 0.5,
     nextInteraction: 'answer',
     answerOptions: [
       { id: 'YES', labelKey: 'options.yes' },
@@ -775,7 +777,13 @@ export const stageConfig: Record<Stage, StageConfig> = {
     },
   },
   [StageId.FittingInSociety]: {
-    // No dedicated background yet
+    backgroundImage: stageBackground(StageId.FittingInSociety),
+    opacity: 0.5,
+    textSurface: 'backdrop',
+    additionalUiConfig: {
+      backdropOpacity: 0.35,
+      backdropFade: 0.1,
+    },
     nextInteraction: 'answer',
     answerOptions: [
       { id: AnswerId.YES, labelKey: 'options.yes' },
@@ -827,7 +835,10 @@ export const stageConfig: Record<Stage, StageConfig> = {
     },
   },
   [StageId.NotAcceptingHealth]: {
-    opacity: 0.8,
+    backgroundImage: stageBackground(StageId.NotAcceptingHealth, {
+      gendered: true,
+    }),
+    opacity: 0.5,
     nextInteraction: 'none',
     body: {
       delayAfterComplete: 800,
@@ -951,18 +962,31 @@ export const stageConfig: Record<Stage, StageConfig> = {
     },
   },
   [StageId.NotWhoYouThink]: {
+    backgroundImage: stageBackground(StageId.NotWhoYouThink),
+    opacity: 0.5,
     nextInteraction: 'none',
     body: {
       delayAfterComplete: 800,
     },
   },
   [StageId.AvoidingResponsibility]: {
+    backgroundImage: stageBackground(StageId.AvoidingResponsibility, {
+      gendered: true,
+    }),
+    opacity: 0.5,
+    textSurface: 'backdrop',
+    additionalUiConfig: {
+      backdropOpacity: 0.35,
+      backdropFade: 0.1,
+    },
     nextInteraction: 'none',
     body: {
       delayAfterComplete: 800,
     },
   },
   [StageId.OkWithInjustice]: {
+    backgroundImage: stageBackground(StageId.OkWithInjustice),
+    opacity: 0.5,
     nextInteraction: 'none',
     body: {
       delayAfterComplete: 800,
