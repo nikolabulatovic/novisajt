@@ -144,6 +144,13 @@ export function useTracking() {
     analytics.capture('gender_chosen', { gender_choice: genderChoice });
   };
 
+  const trackLanguageSwitched = (fromLocale: string, toLocale: string) => {
+    analytics.capture('language_switched', {
+      from_locale: fromLocale,
+      to_locale: toLocale,
+    });
+  };
+
   return {
     trackStageViewed,
     trackAnswerSelected,
@@ -153,5 +160,6 @@ export function useTracking() {
     trackFeedbackFormClicked,
     trackNarrativeAdvanceClicked,
     trackGenderChoice,
+    trackLanguageSwitched,
   };
 }

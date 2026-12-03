@@ -103,6 +103,20 @@ body {
   animation: fade-in 1s ease-out;
 }
 
+/* Like .animate-fade-in, without the slide. */
+@keyframes fade-in-quick {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-quick {
+  animation: fade-in-quick 500ms ease-out both;
+}
+
 .animate-gradient {
   background-size: 200% 200%;
   animation: gradient 3s ease infinite;

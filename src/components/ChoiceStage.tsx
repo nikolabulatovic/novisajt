@@ -14,6 +14,7 @@ import {
   stageConfig,
 } from '@/src/lib/story/stageUiConfig';
 
+import LanguageSwitcher from './LanguageSwitcher';
 import PageContainer from './ui/PageContainer';
 import Pill from './ui/Pill';
 
@@ -55,6 +56,9 @@ export default function ChoiceStage() {
       showBackgroundEffects={false}
       scrollMode={scrollMode ?? DEFAULT_STAGE_SHELL.scrollMode}
     >
+      {/* Outside the fading block below: its transform would unpin `fixed`. */}
+      <LanguageSwitcher visible={selectedPill === null} />
+
       <div
         className={`relative z-10 max-w-4xl mx-auto text-center space-y-12 ${
           skipPacing ? '' : 'animate-fade-in'
