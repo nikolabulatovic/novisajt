@@ -3,7 +3,10 @@ import { withSentryConfig } from '@sentry/nextjs';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
-const nextConfig: NextConfig = {};
+const nextConfig: NextConfig = {
+  // Dev only: let phones on the home network load `npm run dev:local`.
+  allowedDevOrigins: ['192.168.*.*'],
+};
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 export default withSentryConfig(withNextIntl(nextConfig), {
