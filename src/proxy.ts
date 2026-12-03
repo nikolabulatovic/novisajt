@@ -5,5 +5,6 @@ import { routing } from '@/src/i18n/routing';
 export default createMiddleware(routing);
 
 export const config = {
-  matcher: '/((?!api|trpc|_next|_vercel|.*\\..*).*)',
+  // `monitoring` = Sentry tunnelRoute (next.config.ts); must bypass locale routing.
+  matcher: '/((?!api|trpc|_next|_vercel|monitoring|.*\\..*).*)',
 };
