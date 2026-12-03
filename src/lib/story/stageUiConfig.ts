@@ -718,6 +718,32 @@ export const stageConfig: Record<Stage, StageConfig> = {
       { id: 'REJECT', labelKey: 'options.reject' },
     ],
   },
+  // Copy of the Cognitive Dissonance "would you like to try it?" step.
+  [StageId.HealthVeganChallengeOffer]: {
+    backgroundImage: `/images/${StageId.CognitiveDissonance}_${CognitiveDissonanceStepId.VeganChallenge}.jpg`,
+    opacity: 0.5,
+    nextInteraction: 'answer',
+    answerOptions: [
+      { id: AnswerId.YES, labelKey: 'options.yes' },
+      { id: AnswerId.NO, labelKey: 'options.no' },
+    ],
+    body: {
+      delayAfterComplete: 800,
+    },
+  },
+  // Copy of the Vegan Challenge stage.
+  [StageId.HealthVeganChallenge]: {
+    nextInteraction: 'external-link',
+    externalLink: {
+      href: 'https://utm.io/Veganizazov',
+      labelKey: 'linkLabel',
+      imageSrc: '/images/vegan-challenge-logo.png',
+      afterLinkKey: 'afterLink',
+    },
+    body: {
+      delayAfterComplete: 800,
+    },
+  },
   [StageId.SolutionChoice]: {
     backgroundImage: stageBackground(StageId.SolutionChoice),
     opacity: 0.7,

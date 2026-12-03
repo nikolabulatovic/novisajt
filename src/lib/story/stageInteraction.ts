@@ -43,6 +43,8 @@ export const stageInteractionType: Record<Stage, StageInteractionType> = {
   [StageId.VeganDietHealth]: 'answer-options',
   [StageId.AdditionalResources]: 'answer-options',
   [StageId.NotAcceptingHealth]: 'none',
+  [StageId.HealthVeganChallengeOffer]: 'answer-options',
+  [StageId.HealthVeganChallenge]: 'none',
   [StageId.SolutionChoice]: 'answer-options',
   [StageId.AddressingContradiction]: 'answer-options',
   [StageId.NotHonest]: 'none',

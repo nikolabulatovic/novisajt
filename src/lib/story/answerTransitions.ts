@@ -122,8 +122,15 @@ export function nextAfterVeganDietHealth(answer: string): Stage {
 
 export function nextAfterAdditionalResources(answer: string): Stage {
   return isAny(answer, [AnswerId.REJECT])
-    ? StageId.NotAcceptingHealth
+    ? StageId.HealthVeganChallengeOffer
     : StageId.SolutionChoice;
+}
+
+/** Health-doubt branch: offer the Vegan Challenge before the NotAcceptingHealth ending. */
+export function nextAfterHealthVeganChallengeOffer(answer: string): Stage {
+  return isAny(answer, [AnswerId.YES])
+    ? StageId.HealthVeganChallenge
+    : StageId.NotAcceptingHealth;
 }
 
 export function nextAfterSolutionChoice(answer: string): Stage {

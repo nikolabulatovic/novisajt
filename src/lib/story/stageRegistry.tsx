@@ -23,6 +23,8 @@ import DoubleStandard from '@/src/components/DoubleStandard';
 import Excuse from '@/src/components/Excuse';
 import FittingInSociety from '@/src/components/FittingInSociety';
 import FromTheWild from '@/src/components/FromTheWild';
+import HealthVeganChallenge from '@/src/components/HealthVeganChallenge';
+import HealthVeganChallengeOffer from '@/src/components/HealthVeganChallengeOffer';
 import HistoricalAuthoritarianism from '@/src/components/HistoricalAuthoritarianism';
 import HistoricalIntro from '@/src/components/HistoricalIntro';
 import HistoricalSlavery from '@/src/components/HistoricalSlavery';
@@ -99,6 +101,8 @@ export const STAGE_REGISTRY: Record<Stage, ComponentType<any>> = {
   [StageId.VeganDietHealth]: VeganDietHealth,
   [StageId.AdditionalResources]: AdditionalResources,
   [StageId.NotAcceptingHealth]: NotAcceptingHealth,
+  [StageId.HealthVeganChallengeOffer]: HealthVeganChallengeOffer,
+  [StageId.HealthVeganChallenge]: HealthVeganChallenge,
   [StageId.SolutionChoice]: SolutionChoice,
   [StageId.AddressingContradiction]: AddressingContradiction,
   [StageId.NotHonest]: NotHonest,

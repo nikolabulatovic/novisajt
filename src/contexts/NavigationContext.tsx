@@ -39,6 +39,8 @@ export const StageId = {
   VeganDietHealth: 'vegan-diet-health',
   AdditionalResources: 'additional-resources',
   NotAcceptingHealth: 'not-accepting-health',
+  HealthVeganChallengeOffer: 'health-vegan-challenge-offer',
+  HealthVeganChallenge: 'health-vegan-challenge',
   SolutionChoice: 'solution-choice',
   AddressingContradiction: 'addressing-contradiction',
   NotHonest: 'not-honest',

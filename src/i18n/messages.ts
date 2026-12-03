@@ -33,6 +33,8 @@ const MESSAGE_FILES = [
   'vegan-diet-health',
   'additional-resources',
   'not-accepting-health',
+  'health-vegan-challenge-offer',
+  'health-vegan-challenge',
   'solution-use',
   'solution-know',
   'addressing-contradiction',
