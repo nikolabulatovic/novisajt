@@ -60,7 +60,7 @@ export default function AnswerOptions({
   selectedId,
   disableUnselectedWhenSelected = false,
   containerClassName = 'flex flex-row gap-6 justify-center flex-wrap px-4',
-  textClassName = 'text-lg md:text-xl text-gray-300 font-light',
+  textClassName = 'text-lg md:text-xl text-gray-300',
   getButtonClassName = defaultButtonClassName,
   animateBeforeSelect = true,
   onAnswerChoiceShellChange,
@@ -146,10 +146,7 @@ export default function AnswerOptions({
               disabled={isDisabled}
               className={getButtonClassName(isHighlighted, isDisabled)}
             >
-              <span
-                className={textClassName}
-                style={{ fontFamily: 'var(--font-literata), serif' }}
-              >
+              <span className={`font-heading ${textClassName}`}>
                 {option.label}
               </span>
             </button>

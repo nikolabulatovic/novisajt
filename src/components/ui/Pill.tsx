@@ -104,10 +104,7 @@ export default function Pill({
                 className={`absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1/4 bg-gradient-to-b ${highlightColor} to-transparent rounded-t-full`}
               ></div>
               <div className="absolute left-1/2 top-0 bottom-0 w-[3px] bg-black/30"></div>
-              <span
-                className="relative z-10 text-white font-light text-xs sm:text-sm md:text-base"
-                style={{ fontFamily: 'var(--font-inter), sans-serif' }}
-              >
+              <span className="relative z-10 font-ui text-white font-light text-xs sm:text-sm md:text-base">
                 {label}
               </span>
             </div>

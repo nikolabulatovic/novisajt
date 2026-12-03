@@ -357,10 +357,7 @@ export default function NavigationMenu() {
                         └
                       </span>
                     ) : null}
-                    <div
-                      className="flex flex-col"
-                      style={{ fontFamily: 'var(--font-inter), sans-serif' }}
-                    >
+                    <div className="flex flex-col font-ui">
                       <span className="text-sm font-light">
                         {label(labelKey ?? stageLabelKeys[stage])}
                       </span>

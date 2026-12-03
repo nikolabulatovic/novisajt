@@ -69,9 +69,8 @@ export default function AnswerOption({
       {children}
 
       <span
-        className={`relative z-10 transition-colors duration-300 ${
-          labelClassName ??
-          'text-base sm:text-lg md:text-xl lg:text-2xl font-light'
+        className={`relative z-10 font-heading transition-colors duration-300 ${
+          labelClassName ?? 'text-base sm:text-lg md:text-xl lg:text-2xl'
         } ${
           isSelected
             ? 'text-gray-200'
@@ -79,7 +78,6 @@ export default function AnswerOption({
               ? 'group-hover:text-gray-200'
               : 'text-gray-300 group-hover:text-gray-200'
         }`}
-        style={{ fontFamily: 'var(--font-literata), serif' }}
       >
         {text}
       </span>

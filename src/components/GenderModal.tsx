@@ -15,7 +15,6 @@ export type GenderModalChoice = 'male' | 'female' | 'not-important';
 
 const FADE_IN_MS = 250;
 const FADE_OUT_MS = 750;
-const serif = { fontFamily: 'var(--font-literata), serif' } as const;
 
 const CARD_BTN =
   'group relative flex flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-gray-700/60 bg-gray-900/80 px-6 py-6 sm:px-8 sm:py-7 transition-all duration-300 hover:scale-[1.02] hover:border-gray-600/60 hover:bg-gray-800/90 cursor-pointer';
@@ -229,8 +228,7 @@ export default function GenderModal({ open, onSelect }: GenderModalProps) {
         <div className="flex flex-col items-center gap-8">
           <p
             id="gender-modal-title"
-            className="text-center text-xl sm:text-2xl text-gray-200 font-light"
-            style={serif}
+            className="text-center font-heading text-xl sm:text-2xl text-gray-200"
           >
             {t('text.0')}
           </p>
@@ -250,10 +248,7 @@ export default function GenderModal({ open, onSelect }: GenderModalProps) {
               >
                 <AnswerChoiceRippleSpans ripples={ripples[choice] ?? []} />
                 <GenderSymbol variant={symbol} className={symbolClass} />
-                <span
-                  className="text-lg sm:text-xl text-gray-300 font-light group-hover:text-gray-200 transition-colors"
-                  style={serif}
-                >
+                <span className="font-heading text-lg sm:text-xl text-gray-300 group-hover:text-gray-200 transition-colors">
                   {label}
                 </span>
               </button>
@@ -271,10 +266,7 @@ export default function GenderModal({ open, onSelect }: GenderModalProps) {
             }`}
           >
             <AnswerChoiceRippleSpans ripples={ripples['not-important'] ?? []} />
-            <span
-              className="text-base sm:text-lg text-gray-400 font-light group-hover:text-gray-300 transition-colors"
-              style={serif}
-            >
+            <span className="font-heading text-base sm:text-lg text-gray-400 group-hover:text-gray-300 transition-colors">
               {t('options.notImportant')}
             </span>
           </button>

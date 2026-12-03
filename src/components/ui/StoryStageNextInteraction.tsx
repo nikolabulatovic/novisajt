@@ -107,8 +107,7 @@ export default function StoryStageNextInteraction({
                 href={externalLink.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-center text-lg sm:text-xl md:text-2xl font-light text-gray-200 hover:text-white transition-colors duration-300"
-                style={{ fontFamily: 'var(--font-literata), serif' }}
+                className="block text-center font-heading text-lg sm:text-xl md:text-2xl text-gray-200 hover:text-white transition-colors duration-300"
               >
                 {label(externalLink.labelKey)}
               </a>
