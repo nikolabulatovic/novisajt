@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 
 import { TEXT_BACKDROP_APPEAR_MS } from '@/src/constants/storyStageTokens';
+import { useSkipStoryPacing } from '@/src/hooks/useSkipStoryPacing';
 
 export type TextBackdropGradientType = 'linear' | 'radial';
 
@@ -123,6 +124,8 @@ export default function TextBackdrop({
   className = '',
 }: TextBackdropProps) {
   const [visible, setVisible] = useState(false);
+  // `?anim=0` / `?test=1`: show at full strength immediately.
+  const skipPacing = useSkipStoryPacing();
   const clampedFade = Math.min(Math.max(fade, 0.01), 0.5);
   const rgb = parseColor(color);
   const linearGradient = buildLinearGradient(opacity, clampedFade, rgb);
@@ -138,8 +141,10 @@ export default function TextBackdrop({
       className={`absolute top-0 bottom-0 left-1/2 w-screen -translate-x-1/2 -my-6 md:-my-12 pointer-events-none ${className}`}
       style={{
         background: type === 'linear' ? linearGradient : radialGradient,
-        opacity: visible ? 1 : 0,
-        transition: `opacity ${TEXT_BACKDROP_APPEAR_MS}ms ease-out`,
+        opacity: visible || skipPacing ? 1 : 0,
+        transition: skipPacing
+          ? 'none'
+          : `opacity ${TEXT_BACKDROP_APPEAR_MS}ms ease-out`,
       }}
     />
   );

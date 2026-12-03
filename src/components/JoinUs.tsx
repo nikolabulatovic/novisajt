@@ -11,6 +11,7 @@ import { useStoryFlow } from '@/src/contexts/StoryFlowContext';
 import { useGenderedTranslations } from '@/src/hooks/useGenderedTranslations';
 import { useResolvedBackgroundImage } from '@/src/hooks/useResolvedBackgroundImage';
 import { useScheduledTimeouts } from '@/src/hooks/useScheduledTimeouts';
+import { useSkipStoryPacing } from '@/src/hooks/useSkipStoryPacing';
 import { useTracking } from '@/src/hooks/useTracking';
 import { AnswerId } from '@/src/lib/answerIds';
 import type { GenderedContent } from '@/src/lib/gender';
@@ -18,6 +19,7 @@ import { resolveGenderedStringList } from '@/src/lib/gender';
 import {
   DEFAULT_STAGE_BODY,
   DEFAULT_STAGE_SHELL,
+  DEFAULT_STORY_UI,
   stageConfig,
 } from '@/src/lib/story/stageUiConfig';
 import type { CommunityType } from '@/src/lib/tracking';
@@ -29,6 +31,7 @@ import {
 import JoinUsShareActions from './JoinUsShareActions';
 import AnimatedText from './ui/AnimatedText';
 import AnswerOptions from './ui/AnswerOptions';
+import AnswerReveal from './ui/AnswerReveal';
 import ContentContainer from './ui/ContentContainer';
 import FeedbackFormLink from './ui/FeedbackFormLink';
 import PageContainer from './ui/PageContainer';
@@ -43,9 +46,6 @@ import StageTextSurface from './ui/StageTextSurface';
 const groupButtonClassName =
   'cursor-pointer group text-center transition-transform duration-300';
 
-/** Delay after groups appear before the feedback link fades in. */
-const FEEDBACK_REVEAL_AFTER_GROUPS_MS = 900;
-
 /** Fade between Želim/Ne and the action icons (text stays). */
 const INTERACTION_FADE_MS = 700;
 
@@ -54,6 +54,9 @@ const CONTINUE_REVEAL_AFTER_ACTIONS_MS = 800;
 
 /** Delay after community groups appear before the exit Dalje appears. */
 const EXIT_CONTINUE_REVEAL_AFTER_GROUPS_MS = 800;
+
+/** One tick so just-shown icons start from opacity 0 before fading in. */
+const FADE_START_TICK_MS = 50;
 
 const SAZNAJ_HOME_URL = 'https://saznaj.rs';
 
@@ -117,6 +120,9 @@ export default function JoinUs() {
     useTracking();
   const { trackAnswerSelected: trackFlowAnswer } = useStoryFlow();
   const schedule = useScheduledTimeouts();
+  // `?anim=0` / `?test=1`: no waits, no fades.
+  const skipPacing = useSkipStoryPacing();
+  const fadeMs = skipPacing ? 0 : INTERACTION_FADE_MS;
   const answeringRef = useRef(false);
 
   const steps = raw('steps') as JoinUsStep[];
@@ -126,7 +132,6 @@ export default function JoinUs() {
     return index >= 0 ? index : 0;
   })();
   const [showGroups, setShowGroups] = useState(false);
-  const [showFeedback, setShowFeedback] = useState(false);
   const [showAnswers, setShowAnswers] = useState(false);
   const [answersReady, setAnswersReady] = useState(false);
   const [showActions, setShowActions] = useState(false);
@@ -141,8 +146,8 @@ export default function JoinUs() {
   const cfg = stageConfig[StageId.JoinUs];
   const {
     backgroundImage: backgroundImageConfig,
-    opacity = 0.8,
-    backgroundWash,
+    opacity = DEFAULT_STAGE_SHELL.opacity,
+    backgroundWash = DEFAULT_STAGE_SHELL.backgroundWash,
   } = cfg;
   const backgroundImage = useResolvedBackgroundImage(backgroundImageConfig);
   const ui = cfg.additionalUiConfig;
@@ -163,28 +168,25 @@ export default function JoinUs() {
     setShowContinue(false);
     setShowExitContinue(false);
     setShowGroups(false);
-    setShowFeedback(false);
     setShellState({ ...ANSWER_IDLE_SHELL_STATE });
     answeringRef.current = false;
   }, [currentStep]);
 
   useEffect(() => {
     if (!showGroups) {
-      setShowFeedback(false);
       setShowExitContinue(false);
       return;
     }
-    const feedbackId = window.setTimeout(() => {
-      setShowFeedback(true);
-    }, FEEDBACK_REVEAL_AFTER_GROUPS_MS);
-    const exitContinueId = window.setTimeout(() => {
-      setShowExitContinue(true);
-    }, EXIT_CONTINUE_REVEAL_AFTER_GROUPS_MS);
+    const exitContinueId = window.setTimeout(
+      () => {
+        setShowExitContinue(true);
+      },
+      skipPacing ? 0 : EXIT_CONTINUE_REVEAL_AFTER_GROUPS_MS,
+    );
     return () => {
-      window.clearTimeout(feedbackId);
       window.clearTimeout(exitContinueId);
     };
-  }, [showGroups]);
+  }, [showGroups, skipPacing]);
 
   useEffect(() => {
     if (!showActions) {
@@ -192,17 +194,23 @@ export default function JoinUs() {
       setShowContinue(false);
       return;
     }
-    const fadeInId = window.setTimeout(() => {
-      setActionsVisible(true);
-    }, 50);
-    const continueId = window.setTimeout(() => {
-      setShowContinue(true);
-    }, 50 + CONTINUE_REVEAL_AFTER_ACTIONS_MS);
+    const fadeInId = window.setTimeout(
+      () => {
+        setActionsVisible(true);
+      },
+      skipPacing ? 0 : FADE_START_TICK_MS,
+    );
+    const continueId = window.setTimeout(
+      () => {
+        setShowContinue(true);
+      },
+      skipPacing ? 0 : FADE_START_TICK_MS + CONTINUE_REVEAL_AFTER_ACTIONS_MS,
+    );
     return () => {
       window.clearTimeout(fadeInId);
       window.clearTimeout(continueId);
     };
-  }, [showActions]);
+  }, [showActions, skipPacing]);
 
   const goToNextStep = (answerKey: string) => {
     if (answeringRef.current) return;
@@ -248,7 +256,7 @@ export default function JoinUs() {
     setShowAnswers(false);
     schedule(() => {
       setShowActions(true);
-    }, INTERACTION_FADE_MS);
+    }, fadeMs);
   };
 
   const communityText = isCommunityStep(step)
@@ -264,7 +272,7 @@ export default function JoinUs() {
       backgroundImage={backgroundImage}
       backgroundImageOpacity={opacity}
       backgroundWash={backgroundWash}
-      maxWidth={ui?.maxWidth ?? '3xl'}
+      maxWidth={ui?.maxWidth ?? DEFAULT_STORY_UI.maxWidth}
       scrollMode={cfg.scrollMode ?? DEFAULT_STAGE_SHELL.scrollMode}
     >
       <div className="pointer-events-none fixed inset-x-0 top-5 md:top-8 z-20 flex justify-center px-4 md:px-8">
@@ -284,7 +292,10 @@ export default function JoinUs() {
         </div>
       </div>
 
-      <ContentContainer spacing="lg" className="pt-14 md:pt-16">
+      <ContentContainer
+        spacing={ui?.contentSpacing ?? DEFAULT_STORY_UI.contentSpacing}
+        className="pt-14 md:pt-16"
+      >
         <div
           className={`space-y-8 md:space-y-10 ${answerChoiceShellFadeOnlyClassName(
             shellState.isTransitioning,
@@ -334,7 +345,7 @@ export default function JoinUs() {
                     ? 'opacity-100'
                     : 'opacity-0 pointer-events-none'
                 }`}
-                style={{ transitionDuration: `${INTERACTION_FADE_MS}ms` }}
+                style={{ transitionDuration: `${fadeMs}ms` }}
                 aria-hidden={!showActions}
               >
                 {step.id === 'share' ? (
@@ -364,21 +375,15 @@ export default function JoinUs() {
                   </div>
                 )}
 
-                <div
-                  className={`transition-opacity ease-out ${
-                    showContinue
-                      ? 'opacity-100'
-                      : 'opacity-0 pointer-events-none'
-                  }`}
-                  style={{ transitionDuration: `${INTERACTION_FADE_MS}ms` }}
-                >
+                {/* Shared answer reveal, after CONTINUE_REVEAL_AFTER_ACTIONS_MS (D-016). */}
+                <AnswerReveal show={showContinue}>
                   <AnswerOptions
                     key={`${step.id}-continue`}
                     options={[{ id: 'CONTINUE', label: t('next') }]}
                     onSelect={goToNextStep}
                     onAnswerChoiceShellChange={setShellState}
                   />
-                </div>
+                </AnswerReveal>
               </div>
 
               {answersReady && !showActions ? (
@@ -388,29 +393,34 @@ export default function JoinUs() {
                       ? 'opacity-100'
                       : 'opacity-0 pointer-events-none'
                   }`}
-                  style={{ transitionDuration: `${INTERACTION_FADE_MS}ms` }}
+                  style={{ transitionDuration: `${fadeMs}ms` }}
                 >
-                  <AnswerOptions
-                    key={step.id}
-                    options={[
-                      { id: AnswerId.YES, label: step.options.yes },
-                      { id: AnswerId.NO, label: step.options.no },
-                    ]}
-                    onSelect={handleActionAnswer}
-                    onAnswerChoiceShellChange={setShellState}
-                    resolveSelectBehavior={(id) =>
-                      id === AnswerId.YES ? 'defer' : 'standard'
-                    }
-                  />
+                  {/* Fade in like every other stage's answers (D-015); the wrapper above only fades them out. */}
+                  <AnswerReveal show={answersReady}>
+                    <AnswerOptions
+                      key={step.id}
+                      options={[
+                        { id: AnswerId.YES, label: step.options.yes },
+                        { id: AnswerId.NO, label: step.options.no },
+                      ]}
+                      onSelect={handleActionAnswer}
+                      onAnswerChoiceShellChange={setShellState}
+                      resolveSelectBehavior={(id) =>
+                        id === AnswerId.YES ? 'defer' : 'standard'
+                      }
+                    />
+                  </AnswerReveal>
                 </div>
               ) : null}
             </div>
           ) : (
             <div className="space-y-8 md:space-y-10">
+              {/* Same fade as the follow/share action icons (D-017). */}
               <div
-                className={`grid grid-cols-3 gap-3 sm:gap-6 transition-opacity duration-1500 ease-out ${
+                className={`grid grid-cols-3 gap-3 sm:gap-6 transition-opacity ease-out ${
                   showGroups ? 'opacity-100' : 'opacity-0 pointer-events-none'
                 }`}
+                style={{ transitionDuration: `${fadeMs}ms` }}
               >
                 <a
                   href={joinLinks.whatsapp}
@@ -458,28 +468,23 @@ export default function JoinUs() {
                 </a>
               </div>
 
-              <div
-                className={`transition-opacity ease-out ${
-                  showExitContinue
-                    ? 'opacity-100'
-                    : 'opacity-0 pointer-events-none'
-                }`}
-                style={{ transitionDuration: `${INTERACTION_FADE_MS}ms` }}
-              >
+              {/* Shared answer reveal, after EXIT_CONTINUE_REVEAL_AFTER_GROUPS_MS (D-018). */}
+              <AnswerReveal show={showExitContinue}>
                 <AnswerOptions
                   key={`${step.id}-exit`}
                   options={[{ id: 'CONTINUE', label: t('next') }]}
                   onSelect={goToSaznajHome}
                   onAnswerChoiceShellChange={setShellState}
                 />
-              </div>
+              </AnswerReveal>
             </div>
           )}
         </div>
       </ContentContainer>
       <FeedbackFormLink
         stage={StageId.JoinUs}
-        visible={showFeedback}
+        // Appears together with the exit "Dalje", as on other stages (D-019).
+        visible={showExitContinue}
         className="mt-6"
       />
     </PageContainer>
