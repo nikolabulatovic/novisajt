@@ -24,11 +24,21 @@ import {
 
 const COPIED_FEEDBACK_MS = 2000;
 
+/** Non-app actions, kept on their own row under the app icons. */
+const isUtilityChannel = (
+  channel: ShareChannel,
+): channel is 'native' | 'copy' => channel === 'native' || channel === 'copy';
+
 const iconClassName =
   'h-12 w-12 sm:h-14 sm:w-14 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110';
 
+/** App icons: three per row on phones, all in one row from `sm` up. */
 const actionClassName =
-  'group flex w-1/3 cursor-pointer flex-col items-center gap-2 px-1.5 text-center sm:px-2.5';
+  'group flex w-1/3 cursor-pointer flex-col items-center gap-2 px-1.5 text-center sm:flex-1 sm:px-2.5';
+
+/** Share sheet + copy link: side by side, centred, app-column wide. */
+const utilityActionClassName =
+  'group flex w-1/3 cursor-pointer flex-col items-center gap-2 px-1.5 text-center sm:w-1/5 sm:px-2.5';
 
 const labelClassName =
   'text-sm sm:text-base font-medium tracking-wide text-gray-200';
@@ -186,65 +196,77 @@ export default function JoinUsShareActions({
 
   const tabIndex = interactive ? 0 : -1;
 
+  const renderChannel = (channel: ShareChannel) => {
+    const label = copiedChannel === channel ? copiedLabel : labels[channel];
+    const content = (
+      <>
+        <ChannelIcon channel={channel} />
+        <span className={labelClassName} aria-live="polite">
+          {label}
+        </span>
+      </>
+    );
+
+    if (isUtilityChannel(channel)) {
+      return (
+        <button
+          key={channel}
+          type="button"
+          tabIndex={tabIndex}
+          className={utilityActionClassName}
+          onClick={channel === 'native' ? handleNativeShare : handleCopy}
+        >
+          {content}
+        </button>
+      );
+    }
+
+    if (isLinkShareChannel(channel)) {
+      // App schemes in a new tab would leave a blank tab behind.
+      const opensNewTab = !isAppSchemeChannel(channel);
+      return (
+        <a
+          key={channel}
+          href={shareHref(channel, url, message)}
+          target={opensNewTab ? '_blank' : undefined}
+          rel={opensNewTab ? 'noopener noreferrer' : undefined}
+          tabIndex={tabIndex}
+          className={actionClassName}
+          onClick={() => onShare(channel)}
+        >
+          {content}
+        </a>
+      );
+    }
+
+    // Only Instagram is left: no share URL, so copy and open the inbox.
+    return (
+      <a
+        key={channel}
+        href={INSTAGRAM_INBOX_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={tabIndex}
+        className={actionClassName}
+        onClick={handleInstagram}
+      >
+        {content}
+      </a>
+    );
+  };
+
+  // Apps sit in one row (3/3 on phones); the share sheet and copy link get
+  // their own row underneath.
   return (
-    <div className="flex flex-wrap justify-center gap-y-5 px-2">
-      {channels.map((channel) => {
-        const label = copiedChannel === channel ? copiedLabel : labels[channel];
-        const content = (
-          <>
-            <ChannelIcon channel={channel} />
-            <span className={labelClassName} aria-live="polite">
-              {label}
-            </span>
-          </>
-        );
-
-        if (isLinkShareChannel(channel)) {
-          // App schemes in a new tab would leave a blank tab behind.
-          const opensNewTab = !isAppSchemeChannel(channel);
-          return (
-            <a
-              key={channel}
-              href={shareHref(channel, url, message)}
-              target={opensNewTab ? '_blank' : undefined}
-              rel={opensNewTab ? 'noopener noreferrer' : undefined}
-              tabIndex={tabIndex}
-              className={actionClassName}
-              onClick={() => onShare(channel)}
-            >
-              {content}
-            </a>
-          );
-        }
-
-        if (channel === 'instagram') {
-          return (
-            <a
-              key={channel}
-              href={INSTAGRAM_INBOX_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              tabIndex={tabIndex}
-              className={actionClassName}
-              onClick={handleInstagram}
-            >
-              {content}
-            </a>
-          );
-        }
-
-        return (
-          <button
-            key={channel}
-            type="button"
-            tabIndex={tabIndex}
-            className={actionClassName}
-            onClick={channel === 'native' ? handleNativeShare : handleCopy}
-          >
-            {content}
-          </button>
-        );
-      })}
+    <div className="flex flex-col gap-y-7 px-2">
+      <div className="flex flex-wrap justify-center gap-y-5">
+        {channels
+          .filter((channel) => !isUtilityChannel(channel))
+          .map(renderChannel)}
+      </div>
+      <div className="flex flex-wrap justify-center gap-y-5">
+        {channels.filter(isUtilityChannel).map(renderChannel)}
+      </div>
     </div>
   );
 }
