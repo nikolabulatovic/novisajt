@@ -31,8 +31,8 @@
       "actions": {
         "whatsapp": "WhatsApp",
         "viber": "Viber",
-        "messenger": "Messenger",
         "telegram": "Telegram",
+        "messenger": "Messenger",
         "facebook": "Facebook",
         "instagram": "Instagram",
         "native": "Podeli…",
