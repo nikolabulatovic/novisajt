@@ -42,30 +42,32 @@ body {
   line-height: 1.6;
 }
 
-/* Headings and stand-out text */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-.heading,
-.font-heading {
-  font-family: var(--font-literata), serif;
-  font-weight: 500;
-}
+/*
+ * Typography defaults. Kept inside `@layer base` so Tailwind classes on an
+ * element (`font-bold`, `leading-relaxed`, `text-xl`…) override them —
+ * unlayered CSS would beat every class regardless of specificity (D-011).
+ */
+@layer base {
+  /* Headings and stand-out text */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .heading,
+  .font-heading {
+    font-family: var(--font-literata), serif;
+    font-weight: 500;
+  }
 
-/* Body text */
-p,
-.body-text,
-.font-body {
-  font-family: var(--font-source-serif), serif;
-  line-height: 1.6 !important;
-}
-
-/* Ensure paragraphs and body text maintain proper line height */
-p {
-  line-height: 1.6 !important;
+  /* Body text */
+  p,
+  .body-text,
+  .font-body {
+    font-family: var(--font-source-serif), serif;
+    line-height: 1.6;
+  }
 }
 
 /* UI elements (buttons, etc.) - only apply to navigation/action buttons, not answer options */
