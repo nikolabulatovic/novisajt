@@ -6,10 +6,10 @@
     "We agreed that animals should be allowed to live their own lives.",
     "Continuing to use them means they will keep being bred, exploited, and killed as a direct consequence of your choice.",
     "",
-    "That means choosing against your own values."
+    "Do you realize that this means choosing against your own convictions?"
   ],
   "options": {
-    "agree": "I accept",
-    "disagree": "I don't accept"
+    "agree": "I do realize",
+    "disagree": "No..."
   }
 }
