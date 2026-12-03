@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { useLocale } from 'next-intl';
 
+import { siteUrlForLocale } from '@/src/constants/site';
 import { STORY_STAGE_TEXT_TONE_CLASS } from '@/src/constants/storyStageTokens';
 import { StageId, useNavigation } from '@/src/contexts/NavigationContext';
 import { useStoryFlow } from '@/src/contexts/StoryFlowContext';
@@ -25,6 +26,7 @@ import {
   answerChoiceShellFadeOnlyClassName,
 } from '@/src/lib/ui/answerChoiceInteraction';
 
+import JoinUsShareActions from './JoinUsShareActions';
 import AnimatedText from './ui/AnimatedText';
 import AnswerOptions from './ui/AnswerOptions';
 import ContentContainer from './ui/ContentContainer';
@@ -73,6 +75,10 @@ type JoinUsActionStep = {
   text: GenderedContent<string[]>;
   options: { yes: string; no: string };
   actions: Record<string, string>;
+  /** Share step: text sent along with the link. */
+  message?: string;
+  /** Share step: copy button label right after copying. */
+  copied?: string;
 };
 
 type JoinUsCommunityStep = {
@@ -107,7 +113,8 @@ export default function JoinUs() {
   const locale = useLocale();
   const { t, raw, gender } = useGenderedTranslations(StageId.JoinUs);
   const { currentStepId, navigateToStage } = useNavigation();
-  const { trackAnswerSelected, trackCommunityCtaClicked } = useTracking();
+  const { trackAnswerSelected, trackCommunityCtaClicked, trackShareClicked } =
+    useTracking();
   const { trackAnswerSelected: trackFlowAnswer } = useStoryFlow();
   const schedule = useScheduledTimeouts();
   const answeringRef = useRef(false);
@@ -330,21 +337,32 @@ export default function JoinUs() {
                 style={{ transitionDuration: `${INTERACTION_FADE_MS}ms` }}
                 aria-hidden={!showActions}
               >
-                <div className="grid grid-cols-3 gap-3 sm:gap-5 px-2">
-                  {Object.entries(step.actions).map(([actionId, label]) => (
-                    <button
-                      key={actionId}
-                      type="button"
-                      tabIndex={showActions ? 0 : -1}
-                      className={`${groupButtonClassName} hover:scale-[1.03]`}
-                      onClick={() => {
-                        // Placeholder until real links/icons are wired.
-                      }}
-                    >
-                      <ActionPlaceholder label={label} />
-                    </button>
-                  ))}
-                </div>
+                {step.id === 'share' ? (
+                  <JoinUsShareActions
+                    url={siteUrlForLocale(locale)}
+                    message={step.message ?? ''}
+                    labels={step.actions}
+                    copiedLabel={step.copied ?? ''}
+                    interactive={showActions}
+                    onShare={trackShareClicked}
+                  />
+                ) : (
+                  <div className="grid grid-cols-3 gap-3 sm:gap-5 px-2">
+                    {Object.entries(step.actions).map(([actionId, label]) => (
+                      <button
+                        key={actionId}
+                        type="button"
+                        tabIndex={showActions ? 0 : -1}
+                        className={`${groupButtonClassName} hover:scale-[1.03]`}
+                        onClick={() => {
+                          // Placeholder until the follow links are known.
+                        }}
+                      >
+                        <ActionPlaceholder label={label} />
+                      </button>
+                    ))}
+                  </div>
+                )}
 
                 <div
                   className={`transition-opacity ease-out ${

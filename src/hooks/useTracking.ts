@@ -4,6 +4,7 @@ import { Stage, StageId } from '@/src/contexts/NavigationContext';
 import { useStageAttentionClock } from '@/src/hooks/useStageAttentionClock';
 import { type AnalyticsClient, useAnalytics } from '@/src/lib/analytics';
 import type { GenderChoiceAnalytics } from '@/src/lib/gender';
+import type { ShareChannel } from '@/src/lib/share';
 import {
   type CommunityType,
   buildFlowCompletedProperties,
@@ -123,6 +124,10 @@ export function useTracking() {
     analytics.capture('community_cta_clicked', { community_type });
   };
 
+  const trackShareClicked = (share_channel: ShareChannel) => {
+    analytics.capture('share_clicked', { share_channel });
+  };
+
   const trackFeedbackFormClicked = (stage: Stage) => {
     analytics.capture('feedback_form_clicked', { stage });
   };
@@ -144,6 +149,7 @@ export function useTracking() {
     trackAnswerSelected,
     trackFlowCompleted,
     trackCommunityCtaClicked,
+    trackShareClicked,
     trackFeedbackFormClicked,
     trackNarrativeAdvanceClicked,
     trackGenderChoice,

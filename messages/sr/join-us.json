@@ -27,14 +27,18 @@
         "yes": "Želim",
         "no": "Radije ne bih"
       },
+      "message": "Ovo iskustvo mi je bilo važno. Mislim da je vredno i tvog vremena.",
       "actions": {
-        "facebook": "Facebook",
         "whatsapp": "WhatsApp",
-        "telegram": "Telegram",
-        "instagram": "Instagram Story",
         "viber": "Viber",
-        "signal": "Signal"
-      }
+        "messenger": "Messenger",
+        "telegram": "Telegram",
+        "facebook": "Facebook",
+        "instagram": "Instagram",
+        "native": "Podeli…",
+        "copy": "Kopiraj link"
+      },
+      "copied": "Link kopiran"
     },
     {
       "id": "community",

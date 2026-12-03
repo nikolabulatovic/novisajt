@@ -39,3 +39,19 @@ export function DiscordBadge(props: BrandBadgeProps) {
 export function TelegramBadge(props: BrandBadgeProps) {
   return <BrandIcon src="/icons/telegram.svg" {...props} />;
 }
+
+export function ViberBadge(props: BrandBadgeProps) {
+  return <BrandIcon src="/icons/viber.svg" {...props} />;
+}
+
+export function FacebookBadge(props: BrandBadgeProps) {
+  return <BrandIcon src="/icons/facebook.svg" {...props} />;
+}
+
+export function MessengerBadge(props: BrandBadgeProps) {
+  return <BrandIcon src="/icons/messenger.svg" {...props} />;
+}
+
+export function InstagramBadge(props: BrandBadgeProps) {
+  return <BrandIcon src="/icons/instagram.svg" {...props} />;
+}

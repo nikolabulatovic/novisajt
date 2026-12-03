@@ -27,14 +27,18 @@
         "yes": "I want to",
         "no": "I'd rather not"
       },
+      "message": "This experience mattered to me. I think it's worth your time too.",
       "actions": {
-        "facebook": "Facebook",
         "whatsapp": "WhatsApp",
-        "telegram": "Telegram",
-        "instagram": "Instagram Story",
         "viber": "Viber",
-        "signal": "Signal"
-      }
+        "messenger": "Messenger",
+        "telegram": "Telegram",
+        "facebook": "Facebook",
+        "instagram": "Instagram",
+        "native": "Share…",
+        "copy": "Copy link"
+      },
+      "copied": "Link copied"
     },
     {
       "id": "community",
