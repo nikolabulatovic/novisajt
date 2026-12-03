@@ -80,21 +80,40 @@ export default function StoryStageNextInteraction({
     return (
       <AnswerReveal key={stepId ?? stage} show={visible}>
         <div className="flex flex-col items-center gap-8 w-full">
-          <GlassPanel
-            variant="dark"
-            className="rounded-2xl transition-transform duration-300 hover:scale-[1.04] hover:-translate-y-0.5"
-            contentClassName="rounded-2xl px-10 py-5 sm:px-12 sm:py-6"
-          >
+          {externalLink.imageSrc ? (
+            // Near-opaque white so a logo stays legible over any stage image.
             <a
               href={externalLink.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="block text-center text-lg sm:text-xl md:text-2xl font-light text-gray-200 hover:text-white transition-colors duration-300"
-              style={{ fontFamily: 'var(--font-literata), serif' }}
+              className="block rounded-2xl bg-white/95 px-4 py-3 sm:px-5 sm:py-4 shadow-xl transition-transform duration-300 hover:scale-[1.06] hover:-translate-y-0.5"
             >
-              {label(externalLink.labelKey)}
+              {/* eslint-disable-next-line @next/next/no-img-element -- small static logo from public/ */}
+              <img
+                src={externalLink.imageSrc}
+                alt={label(externalLink.labelKey)}
+                // The PNG has wide transparent margins: scale the artwork up
+                // without changing the button's layout size.
+                className="block h-16 sm:h-20 w-auto scale-[1.35]"
+              />
             </a>
-          </GlassPanel>
+          ) : (
+            <GlassPanel
+              variant="dark"
+              className="rounded-2xl transition-transform duration-300 hover:scale-[1.04] hover:-translate-y-0.5"
+              contentClassName="rounded-2xl px-10 py-5 sm:px-12 sm:py-6"
+            >
+              <a
+                href={externalLink.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-center text-lg sm:text-xl md:text-2xl font-light text-gray-200 hover:text-white transition-colors duration-300"
+                style={{ fontFamily: 'var(--font-literata), serif' }}
+              >
+                {label(externalLink.labelKey)}
+              </a>
+            </GlassPanel>
+          )}
           {afterLinkText ? (
             <StageTextSurface
               stage={stage}

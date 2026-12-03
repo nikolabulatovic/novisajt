@@ -120,7 +120,10 @@ export type StageNextInteraction = 'none' | 'pill' | 'answer' | 'external-link';
 
 export interface StageExternalLinkConfig {
   href: string;
+  /** Button text; also the image alt text when `imageSrc` is set. */
   labelKey: string;
+  /** Show this image (e.g. a logo) as the button instead of the text label. */
+  imageSrc?: string;
   /** Optional body copy shown under the link after it reveals. */
   afterLinkKey?: string;
 }
@@ -945,6 +948,7 @@ export const stageConfig: Record<Stage, StageConfig> = {
     externalLink: {
       href: 'https://utm.io/Veganizazov',
       labelKey: 'linkLabel',
+      imageSrc: '/images/vegan-challenge-logo.png',
       afterLinkKey: 'afterLink',
     },
     body: {
