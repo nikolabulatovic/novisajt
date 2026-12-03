@@ -8,6 +8,7 @@ import { useStoryFlow } from '@/src/contexts/StoryFlowContext';
 import { useGenderedTranslations } from '@/src/hooks/useGenderedTranslations';
 import { useResolvedBackgroundImage } from '@/src/hooks/useResolvedBackgroundImage';
 import { useSkipStoryPacing } from '@/src/hooks/useSkipStoryPacing';
+import { resolveGenderedContent } from '@/src/lib/gender';
 import {
   type AnimatedTextBlock,
   isAnimatedTextBlock,
@@ -155,10 +156,21 @@ export default function StoryStageChrome({ stage }: StoryStageChromeProps) {
     [],
   );
 
-  const backgroundImage = useResolvedBackgroundImage(cfg.backgroundImage);
-  const backgroundImageOpacity = cfg.opacity ?? DEFAULT_STAGE_SHELL.opacity;
+  const activeStepConfig = configuredSteps?.find(
+    (step) => step.id === activeStepId,
+  );
+  const stepBackdrop = activeStepConfig?.backdrop;
+  const backgroundImage = useResolvedBackgroundImage(
+    activeStepConfig?.backgroundImage ?? cfg.backgroundImage,
+  );
+  const backgroundImageOpacity =
+    activeStepConfig?.opacity ?? cfg.opacity ?? DEFAULT_STAGE_SHELL.opacity;
   const backgroundImagePosition =
-    cfg.backgroundPosition ?? DEFAULT_STAGE_SHELL.backgroundPosition;
+    (activeStepConfig?.backgroundPosition != null
+      ? resolveGenderedContent(activeStepConfig.backgroundPosition, gender)
+      : undefined) ??
+    cfg.backgroundPosition ??
+    DEFAULT_STAGE_SHELL.backgroundPosition;
   const backgroundImagePositionMd = cfg.backgroundPositionMd;
   const backgroundImagePositionSm = cfg.backgroundPositionSm;
 
@@ -169,7 +181,7 @@ export default function StoryStageChrome({ stage }: StoryStageChromeProps) {
       {showBody ? (
         <StageTextSurface
           stage={stage}
-          surface={cfg.textSurface}
+          surface={activeStepConfig?.textSurface ?? cfg.textSurface}
           glassVariant={cfg.glassVariant}
           className={
             STORY_STAGE_SURFACE_FRAME_CLASS[
@@ -181,10 +193,10 @@ export default function StoryStageChrome({ stage }: StoryStageChromeProps) {
               ui?.textPadding ?? DEFAULT_STORY_UI.textPadding
             ]
           }
-          backdropType={ui?.backdropType}
-          backdropOpacity={ui?.backdropOpacity}
-          backdropFade={ui?.backdropFade}
-          backdropColor={ui?.backdropColor}
+          backdropType={stepBackdrop?.backdropType ?? ui?.backdropType}
+          backdropOpacity={stepBackdrop?.backdropOpacity ?? ui?.backdropOpacity}
+          backdropFade={stepBackdrop?.backdropFade ?? ui?.backdropFade}
+          backdropColor={stepBackdrop?.backdropColor ?? ui?.backdropColor}
         >
           <AnimatedText
             key={

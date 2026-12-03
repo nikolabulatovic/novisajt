@@ -139,6 +139,22 @@ export interface StageStepConfig {
    * exits (e.g. WantToSeeThem watch/decline) omit this and use direct transitions.
    */
   nextStepId?: StepId;
+  /** Background for this step only; falls back to the stage `backgroundImage`. */
+  backgroundImage?: GenderedContent<DeviceSizedPath>;
+  /** Opacity for this step only; falls back to the stage `opacity`. */
+  opacity?: number;
+  /**
+   * Object-position for this step's background (optionally per gender);
+   * falls back to the stage `backgroundPosition`.
+   */
+  backgroundPosition?: GenderedContent<string>;
+  /** Text chrome for this step only; falls back to the stage `textSurface`. */
+  textSurface?: StageTextSurfaceMode;
+  /** Backdrop tuning for this step only; falls back to stage `additionalUiConfig`. */
+  backdrop?: Pick<
+    StoryStageUiConfig,
+    'backdropType' | 'backdropOpacity' | 'backdropFade' | 'backdropColor'
+  >;
 }
 
 interface BaseStageConfig {
@@ -875,12 +891,33 @@ export const stageConfig: Record<Stage, StageConfig> = {
       },
       {
         id: CognitiveDissonanceStepId.SevenDays,
+        backgroundImage: {
+          male: `/images/${StageId.CognitiveDissonance}_${CognitiveDissonanceStepId.SevenDays}_male.jpg`,
+          female: `/images/${StageId.CognitiveDissonance}_${CognitiveDissonanceStepId.SevenDays}_female.jpg`,
+        },
+        // Tall painting (828×1600): crop starts 7.5% from the top on every
+        // screen, just above Esmeralda's bun, so the most crowd shows without
+        // cutting her head. 193.24vw = rendered image height when width-bound;
+        // when height-bound (portrait phones) the offset clamps to 0.
+        textSurface: 'backdrop',
+        backdrop: {
+          backdropOpacity: 0.35,
+          backdropFade: 0.1,
+        },
+        backgroundPosition: {
+          male: 'center',
+          female:
+            'center clamp(calc(100vh - max(193.24vw, 100vh)), calc(-0.075 * max(193.24vw, 100vh)), 0px)',
+        },
+        opacity: 0.5,
         answerOptions: [
           { id: AnswerId.CONTINUE, labelKey: 'options.continue' },
         ],
       },
       {
         id: CognitiveDissonanceStepId.VeganChallenge,
+        backgroundImage: `/images/${StageId.CognitiveDissonance}_${CognitiveDissonanceStepId.VeganChallenge}.jpg`,
+        opacity: 0.5,
         answerOptions: [
           { id: AnswerId.YES, labelKey: 'options.yes' },
           { id: AnswerId.NO, labelKey: 'options.no' },

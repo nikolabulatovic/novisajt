@@ -14,7 +14,8 @@ import {
 
 /**
  * While `stage` is visible, warm the static background(s) for the next hop
- * (direct next, or every distinct answer-fork destination).
+ * (direct next, or every distinct answer-fork destination), plus any
+ * step-specific backgrounds of `stage` itself.
  */
 export function usePreloadNextStageImages(
   stage: Stage,
@@ -32,6 +33,12 @@ export function usePreloadNextStageImages(
         device,
       );
       warmStageImage(src);
+    }
+    // Steps inside this stage can swap the background without a stage hop.
+    for (const step of stageConfig[stage]?.steps ?? []) {
+      warmStageImage(
+        resolveBackgroundImage(step.backgroundImage, resolvedGender, device),
+      );
     }
   }, [stage, resolvedGender, device]);
 }
