@@ -55,12 +55,6 @@ export default function ChoiceStage() {
       showBackgroundEffects={false}
       scrollMode={scrollMode ?? DEFAULT_STAGE_SHELL.scrollMode}
     >
-      {/* Animated background - minimal */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-48 h-48 md:w-96 md:h-96 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-48 h-48 md:w-96 md:h-96 rounded-full blur-3xl animate-pulse delay-1000" />
-      </div>
-
       <div
         className={`relative z-10 max-w-4xl mx-auto text-center space-y-12 ${
           skipPacing ? '' : 'animate-fade-in'

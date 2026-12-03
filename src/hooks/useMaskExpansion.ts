@@ -5,6 +5,9 @@ import { appleEaseOut } from '@/src/utils/easing';
 
 const EXPANSION_DURATION = 1500;
 
+/** Max frame gap counted; a longer stall pauses instead of skipping ahead. */
+const MAX_FRAME_STEP_MS = 34;
+
 export type MaskStyle = {
   width: string;
   height: string;
@@ -57,10 +60,15 @@ export function useMaskExpansion({
       setOrigin(nextOrigin);
       setExpansionProgress(0);
 
-      const startTime = Date.now();
+      // Clock starts at the first frame, not the click.
+      let elapsed = 0;
+      let lastFrameTime: number | null = null;
 
-      const animate = () => {
-        const elapsed = Date.now() - startTime;
+      const animate = (now: number) => {
+        if (lastFrameTime != null) {
+          elapsed += Math.min(now - lastFrameTime, MAX_FRAME_STEP_MS);
+        }
+        lastFrameTime = now;
         const linearProgress = Math.min(elapsed / duration, 1);
         setExpansionProgress(appleEaseOut(linearProgress));
 
