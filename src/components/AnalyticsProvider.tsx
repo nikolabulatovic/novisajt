@@ -12,6 +12,7 @@ import {
   noopAnalyticsClient,
 } from '@/src/lib/analytics';
 import {
+  registerBuildInfo,
   registerCampaignFromUrl,
   registerDevSession,
   registerLocale,
@@ -50,6 +51,7 @@ function createClientFor(backend: AnalyticsBackend): AnalyticsClient {
 }
 
 function registerSessionStickyProps(client: AnalyticsClient) {
+  registerBuildInfo(client);
   registerCampaignFromUrl(client);
   registerDevSession(client);
 }

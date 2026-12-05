@@ -2,6 +2,7 @@ import { Stage, StageId } from '@/src/contexts/NavigationContext';
 import type { AnalyticsClient } from '@/src/lib/analytics';
 import { AnswerId } from '@/src/lib/answerIds';
 import { applyDevAccessFromUrl } from '@/src/lib/applyDevAccessFromUrl';
+import { BUILD_INFO } from '@/src/lib/buildInfo';
 import type { GenderChoiceAnalytics } from '@/src/lib/gender';
 
 export type CommunityType = 'whatsapp' | 'discord' | 'telegram';
@@ -67,6 +68,15 @@ export function registerLocale(
 
   analytics.register({ locale });
   analytics.setPersonProperties({ locale });
+}
+
+/**
+ * Sticky `app_version`, `build_sha`, `deploy_env` on every event, so results
+ * can be split by version and deploy.
+ */
+export function registerBuildInfo(analytics: AnalyticsClient | undefined) {
+  if (!analytics) return;
+  analytics.register({ ...BUILD_INFO });
 }
 
 /**
