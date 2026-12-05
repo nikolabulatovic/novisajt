@@ -1,5 +1,7 @@
 'use client';
 
+import { useLocale } from 'next-intl';
+
 import {
   STORY_STAGE_SURFACE_FRAME_CLASS,
   STORY_STAGE_TEXT_PADDING_CLASS,
@@ -60,6 +62,7 @@ export default function StoryStageNextInteraction({
   const nextInteraction = resolveStepNextInteraction(stageCfg, stepId);
   const translationNamespace = stageCfg.translationNamespace ?? stage;
   const { label, raw, gender } = useGenderedTranslations(translationNamespace);
+  const locale = useLocale() === 'en' ? 'en' : 'sr';
 
   if (!nextInteraction || nextInteraction === 'none' || !translationNamespace) {
     return null;
@@ -73,6 +76,10 @@ export default function StoryStageNextInteraction({
 
     const body = stageCfg.body;
     const ui = stageCfg.additionalUiConfig;
+    const href =
+      typeof externalLink.href === 'string'
+        ? externalLink.href
+        : externalLink.href[locale];
     const afterLinkText = externalLink.afterLinkKey
       ? label(externalLink.afterLinkKey)
       : null;
@@ -83,7 +90,7 @@ export default function StoryStageNextInteraction({
           {externalLink.imageSrc ? (
             // Near-opaque white so a logo stays legible over any stage image.
             <a
-              href={externalLink.href}
+              href={href}
               target="_blank"
               rel="noopener noreferrer"
               className="block rounded-2xl bg-white/95 px-4 py-3 sm:px-5 sm:py-4 shadow-xl transition-transform duration-300 hover:scale-[1.06] hover:-translate-y-0.5"
@@ -104,7 +111,7 @@ export default function StoryStageNextInteraction({
               contentClassName="rounded-2xl px-10 py-5 sm:px-12 sm:py-6"
             >
               <a
-                href={externalLink.href}
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block text-center font-heading text-lg sm:text-xl md:text-2xl text-gray-200 hover:text-white transition-colors duration-300"

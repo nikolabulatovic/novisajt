@@ -123,7 +123,8 @@ export interface StageAnswerOptionConfig {
 export type StageNextInteraction = 'none' | 'pill' | 'answer' | 'external-link';
 
 export interface StageExternalLinkConfig {
-  href: string;
+  /** One URL for every locale, or one per locale. */
+  href: string | Record<'sr' | 'en', string>;
   /** Button text; also the image alt text when `imageSrc` is set. */
   labelKey: string;
   /** Show this image (e.g. a logo) as the button instead of the text label. */
@@ -358,7 +359,10 @@ export function resolveBackgroundPosition(
 
 /** Shared by VeganChallenge and its health-branch copy, HealthVeganChallenge. */
 const VEGAN_CHALLENGE_LINK: StageExternalLinkConfig = {
-  href: 'https://utm.io/Veganizazov',
+  href: {
+    sr: 'https://utm.io/Veganizazov',
+    en: 'https://utm.io/ufjaM',
+  },
   labelKey: 'linkLabel',
   imageSrc: '/images/vegan-challenge-logo.png',
   afterLinkKey: 'afterLink',

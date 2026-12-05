@@ -68,7 +68,8 @@ const JOIN_GROUP_LINKS = {
   },
   en: {
     whatsapp: 'https://chat.whatsapp.com/Lfm8M8VOI0k7luS4ngadtr',
-    discord: 'https://discord.gg/378mPqEV7',
+    // TODO: own English invite; the old one (378mPqEV7) expired.
+    discord: 'https://discord.gg/PZHy3bBKd3',
     telegram: 'https://t.me/+-Kv3m896zp42ZDBk',
   },
 } as const satisfies Record<'sr' | 'en', Record<CommunityType, string>>;
