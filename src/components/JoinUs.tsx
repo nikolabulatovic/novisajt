@@ -117,9 +117,9 @@ export default function JoinUs() {
   const locale = useLocale();
   const { t, raw, gender } = useGenderedTranslations(StageId.JoinUs);
   const { currentStepId, navigateToStage } = useNavigation();
-  const { trackAnswerSelected, trackCommunityCtaClicked, trackShareClicked } =
-    useTracking();
-  const { trackAnswerSelected: trackFlowAnswer } = useStoryFlow();
+  const { trackCommunityCtaClicked, trackShareClicked } = useTracking();
+  // Answers go through the story flow only, like every other stage.
+  const { trackAnswerSelected } = useStoryFlow();
   const schedule = useScheduledTimeouts();
   // `?anim=0` / `?test=1`: no waits, no fades.
   const skipPacing = useSkipStoryPacing();
@@ -219,7 +219,6 @@ export default function JoinUs() {
 
     const stepId = step.id;
     trackAnswerSelected(StageId.JoinUs, `${stepId}:${answerKey}`);
-    trackFlowAnswer(StageId.JoinUs, `${stepId}:${answerKey}`);
 
     // AnswerOptions already faded the shell.
     if (currentStep < steps.length - 1) {
@@ -248,7 +247,6 @@ export default function JoinUs() {
     answeringRef.current = true;
 
     trackAnswerSelected(StageId.JoinUs, `community:${answerKey}`);
-    trackFlowAnswer(StageId.JoinUs, `community:${answerKey}`);
     window.location.assign(SAZNAJ_HOME_URL);
   };
 
@@ -260,7 +258,6 @@ export default function JoinUs() {
 
     // Želim — text stays; answers fade out, then icons fade in, then Dalje.
     trackAnswerSelected(StageId.JoinUs, `${step.id}:${answerId}`);
-    trackFlowAnswer(StageId.JoinUs, `${step.id}:${answerId}`);
     setShowAnswers(false);
     schedule(() => {
       setShowActions(true);
