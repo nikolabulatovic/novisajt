@@ -55,3 +55,8 @@ export function MessengerBadge(props: BrandBadgeProps) {
 export function InstagramBadge(props: BrandBadgeProps) {
   return <BrandIcon src="/icons/instagram.svg" {...props} />;
 }
+
+/** `tiktok-light` glyph on a round black badge, to sit next to Facebook's circle. */
+export function TikTokBadge(props: BrandBadgeProps) {
+  return <BrandIcon src="/icons/tiktok.svg" {...props} />;
+}

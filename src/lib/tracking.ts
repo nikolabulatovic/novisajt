@@ -7,6 +7,9 @@ import type { GenderChoiceAnalytics } from '@/src/lib/gender';
 
 export type CommunityType = 'whatsapp' | 'discord' | 'telegram';
 
+/** Social profiles on the JoinUs "follow" step. */
+export type FollowChannel = 'instagram' | 'facebook' | 'tiktok';
+
 /** How the user left a stage: advanced in-flow, or abandoned the page. */
 export type StageExitType = 'next' | 'leave';
 

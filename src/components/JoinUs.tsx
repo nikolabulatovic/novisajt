@@ -22,7 +22,7 @@ import {
   DEFAULT_STORY_UI,
   stageConfig,
 } from '@/src/lib/story/stageUiConfig';
-import type { CommunityType } from '@/src/lib/tracking';
+import type { CommunityType, FollowChannel } from '@/src/lib/tracking';
 import {
   ANSWER_IDLE_SHELL_STATE,
   answerChoiceShellFadeOnlyClassName,
@@ -38,7 +38,10 @@ import PageContainer from './ui/PageContainer';
 import ProgressDots from './ui/ProgressDots';
 import {
   DiscordBadge,
+  FacebookBadge,
+  InstagramBadge,
   TelegramBadge,
+  TikTokBadge,
   WhatsAppBadge,
 } from './ui/SocialBrandBadges';
 import StageTextSurface from './ui/StageTextSurface';
@@ -97,15 +100,38 @@ function isCommunityStep(step: JoinUsStep): step is JoinUsCommunityStep {
   return step.id === 'community';
 }
 
-function ActionPlaceholder({ label }: { label: string }) {
+/** Same profiles for both locales. */
+const FOLLOW_LINKS = {
+  instagram: 'https://www.instagram.com/sadaznas/',
+  facebook: 'https://www.facebook.com/sadaznasfb',
+  tiktok: 'https://www.tiktok.com/@sadaznastt',
+} as const satisfies Record<FollowChannel, string>;
+
+const FOLLOW_BADGES = {
+  instagram: InstagramBadge,
+  facebook: FacebookBadge,
+  tiktok: TikTokBadge,
+} as const satisfies Record<FollowChannel, typeof InstagramBadge>;
+
+function isFollowChannel(id: string): id is FollowChannel {
+  return Object.hasOwn(FOLLOW_LINKS, id);
+}
+
+/** Same size and hover as the share step's icons (JoinUsShareActions). */
+const followIconClassName =
+  'h-12 w-12 sm:h-14 sm:w-14 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110';
+
+function FollowAction({
+  channel,
+  label,
+}: {
+  channel: FollowChannel;
+  label: string;
+}) {
+  const Badge = FOLLOW_BADGES[channel];
   return (
     <div className="flex flex-col items-center gap-2 text-center">
-      <div
-        className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl border border-gray-600/50 bg-gray-800/70 text-[10px] sm:text-xs font-medium uppercase tracking-wide text-gray-500"
-        aria-hidden
-      >
-        icon
-      </div>
+      <Badge className={followIconClassName} />
       <span className="text-sm sm:text-base font-medium tracking-wide text-gray-200">
         {label}
       </span>
@@ -117,7 +143,8 @@ export default function JoinUs() {
   const locale = useLocale();
   const { t, raw, gender } = useGenderedTranslations(StageId.JoinUs);
   const { currentStepId, navigateToStage } = useNavigation();
-  const { trackCommunityCtaClicked, trackShareClicked } = useTracking();
+  const { trackCommunityCtaClicked, trackShareClicked, trackFollowClicked } =
+    useTracking();
   // Answers go through the story flow only, like every other stage.
   const { trackAnswerSelected } = useStoryFlow();
   const schedule = useScheduledTimeouts();
@@ -365,19 +392,23 @@ export default function JoinUs() {
                   />
                 ) : (
                   <div className="grid grid-cols-3 gap-3 sm:gap-5 px-2">
-                    {Object.entries(step.actions).map(([actionId, label]) => (
-                      <button
-                        key={actionId}
-                        type="button"
-                        tabIndex={showActions ? 0 : -1}
-                        className={`${groupButtonClassName} hover:scale-[1.03]`}
-                        onClick={() => {
-                          // Placeholder until the follow links are known.
-                        }}
-                      >
-                        <ActionPlaceholder label={label} />
-                      </button>
-                    ))}
+                    {Object.entries(step.actions)
+                      .filter((entry): entry is [FollowChannel, string] =>
+                        isFollowChannel(entry[0]),
+                      )
+                      .map(([channel, label]) => (
+                        <a
+                          key={channel}
+                          href={FOLLOW_LINKS[channel]}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tabIndex={showActions ? 0 : -1}
+                          className={groupButtonClassName}
+                          onClick={() => trackFollowClicked(channel)}
+                        >
+                          <FollowAction channel={channel} label={label} />
+                        </a>
+                      ))}
                   </div>
                 )}
 

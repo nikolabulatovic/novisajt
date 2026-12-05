@@ -7,6 +7,7 @@ import type { GenderChoiceAnalytics } from '@/src/lib/gender';
 import type { ShareChannel } from '@/src/lib/share';
 import {
   type CommunityType,
+  type FollowChannel,
   buildFlowCompletedProperties,
   buildStageExitedProperties,
   isRecordingWorthyStage,
@@ -128,6 +129,10 @@ export function useTracking() {
     analytics.capture('share_clicked', { share_channel });
   };
 
+  const trackFollowClicked = (follow_channel: FollowChannel) => {
+    analytics.capture('follow_clicked', { follow_channel });
+  };
+
   const trackFeedbackFormClicked = (stage: Stage) => {
     analytics.capture('feedback_form_clicked', { stage });
   };
@@ -157,6 +162,7 @@ export function useTracking() {
     trackFlowCompleted,
     trackCommunityCtaClicked,
     trackShareClicked,
+    trackFollowClicked,
     trackFeedbackFormClicked,
     trackNarrativeAdvanceClicked,
     trackGenderChoice,
