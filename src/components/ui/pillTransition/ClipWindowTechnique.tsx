@@ -4,12 +4,13 @@ import type { PillTransitionTechniqueProps } from '@/src/lib/pillTransition/type
 /**
  * Expanding rounded window that reveals a full-viewport stage backdrop.
  *
- * Outer box grows from the pill; inner layer is viewport-sized and offset so
+ * Outer box grows from the pill; inner layer is overlay-sized and offset so
  * the crop tracks the reveal. Uses the same {@link BackgroundImage} as the
  * real stage (`object-cover` + resolved position) so the handoff does not snap.
  */
 export default function ClipWindowTechnique({
   maskStyle,
+  frame,
   scene,
 }: PillTransitionTechniqueProps) {
   const left = parseFloat(maskStyle.left) || 0;
@@ -17,11 +18,6 @@ export default function ClipWindowTechnique({
   const width = parseFloat(maskStyle.width) || 0;
   const height = parseFloat(maskStyle.height) || 0;
   const radius = parseFloat(maskStyle.borderRadius) || 0;
-
-  const viewportWidth =
-    typeof window !== 'undefined' ? window.innerWidth : Math.max(width, 1);
-  const viewportHeight =
-    typeof window !== 'undefined' ? window.innerHeight : Math.max(height, 1);
 
   return (
     <div
@@ -43,8 +39,8 @@ export default function ClipWindowTechnique({
         style={{
           left: -left,
           top: -top,
-          width: viewportWidth,
-          height: viewportHeight,
+          width: frame.width,
+          height: frame.height,
         }}
       >
         <div

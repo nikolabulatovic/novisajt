@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import type { PillOrigin } from '@/src/lib/pillOrigin';
+import type { PillFrame, PillOrigin } from '@/src/lib/pillOrigin';
 import { appleEaseOut } from '@/src/utils/easing';
 
 const EXPANSION_DURATION = 1500;
@@ -18,13 +18,18 @@ export type MaskStyle = {
 
 export interface UseMaskExpansionReturn {
   expansionProgress: number;
-  startExpansion: (origin: PillOrigin) => void;
+  startExpansion: (origin: PillOrigin, frame: PillFrame) => void;
   reset: () => void;
   maskStyle: MaskStyle;
+  /** Overlay size the mask grows to, measured when the expansion starts. */
+  frame: PillFrame;
 }
 
+const EMPTY_FRAME: PillFrame = { width: 0, height: 0 };
+
 /**
- * Animates a rounded rect from `origin` to the full viewport.
+ * Animates a rounded rect from `origin` to fill `frame`, the full-screen
+ * overlay. Both are in the overlay's coordinates.
  */
 export function useMaskExpansion({
   duration = EXPANSION_DURATION,
@@ -35,6 +40,7 @@ export function useMaskExpansion({
 } = {}): UseMaskExpansionReturn {
   const [expansionProgress, setExpansionProgress] = useState(0);
   const [origin, setOrigin] = useState<PillOrigin | null>(null);
+  const [frame, setFrame] = useState<PillFrame>(EMPTY_FRAME);
   const onCompleteRef = useRef(onComplete);
   const rafRef = useRef<number | null>(null);
 
@@ -49,15 +55,17 @@ export function useMaskExpansion({
     }
     setExpansionProgress(0);
     setOrigin(null);
+    setFrame(EMPTY_FRAME);
   }, []);
 
   const startExpansion = useCallback(
-    (nextOrigin: PillOrigin) => {
+    (nextOrigin: PillOrigin, nextFrame: PillFrame) => {
       if (rafRef.current != null) {
         cancelAnimationFrame(rafRef.current);
       }
 
       setOrigin(nextOrigin);
+      setFrame(nextFrame);
       setExpansionProgress(0);
 
       // Clock starts at the first frame, not the click.
@@ -86,7 +94,7 @@ export function useMaskExpansion({
   );
 
   const maskStyle = useMemo<MaskStyle>(() => {
-    if (!origin || typeof window === 'undefined') {
+    if (!origin) {
       return {
         width: '0px',
         height: '0px',
@@ -97,8 +105,8 @@ export function useMaskExpansion({
     }
 
     const p = expansionProgress;
-    const width = origin.width + (window.innerWidth - origin.width) * p;
-    const height = origin.height + (window.innerHeight - origin.height) * p;
+    const width = origin.width + (frame.width - origin.width) * p;
+    const height = origin.height + (frame.height - origin.height) * p;
     const borderRadius = (origin.height / 2) * (1 - p);
     const left = origin.left * (1 - p);
     const top = origin.top * (1 - p);
@@ -110,12 +118,13 @@ export function useMaskExpansion({
       left: `${left}px`,
       top: `${top}px`,
     };
-  }, [expansionProgress, origin]);
+  }, [expansionProgress, origin, frame]);
 
   return {
     expansionProgress,
     startExpansion,
     reset,
     maskStyle,
+    frame,
   };
 }

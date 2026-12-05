@@ -51,6 +51,7 @@ export default function PillTransitionLayer({
   const [fadeOutOpacity, setFadeOutOpacity] = useState(1);
   const [technique, setTechnique] =
     useState<PillTransitionTechniqueId>('clip-window');
+  const overlayRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     onCompleteRef.current = onComplete;
@@ -93,7 +94,7 @@ export default function PillTransitionLayer({
     return () => cancelAnimationFrame(raf);
   }, [isFadingOut]);
 
-  const { startExpansion, reset, maskStyle, expansionProgress } =
+  const { startExpansion, reset, maskStyle, frame, expansionProgress } =
     useMaskExpansion({
       onComplete: handleExpansionComplete,
     });
@@ -102,6 +103,7 @@ export default function PillTransitionLayer({
     pendingNextStage,
     origin,
     persistedOrigin,
+    overlayRef,
     isFadingOut,
     startExpansion,
     reset,
@@ -133,11 +135,12 @@ export default function PillTransitionLayer({
 
   return (
     <div
+      ref={overlayRef}
       className="fixed inset-0 z-[10001] pointer-events-none"
       style={{ opacity: isFadingOut ? fadeOutOpacity : 1 }}
       data-pill-technique={technique}
     >
-      <Technique maskStyle={maskStyle} scene={scene} />
+      <Technique maskStyle={maskStyle} frame={frame} scene={scene} />
     </div>
   );
 }

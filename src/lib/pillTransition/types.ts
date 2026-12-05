@@ -1,4 +1,5 @@
 import type { MaskStyle } from '@/src/hooks/useMaskExpansion';
+import type { PillFrame } from '@/src/lib/pillOrigin';
 
 /** Reveal strategies for the pill expand transition. */
 export type PillTransitionTechniqueId = 'svg-mask' | 'clip-window';
@@ -18,5 +19,7 @@ export interface PillTransitionSceneProps {
 
 export interface PillTransitionTechniqueProps {
   maskStyle: MaskStyle;
+  /** Overlay size; the next stage's backdrop is drawn at this size. */
+  frame: PillFrame;
   scene: PillTransitionSceneProps;
 }
