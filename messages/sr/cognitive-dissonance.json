@@ -4,7 +4,15 @@
       "id": "explanation",
       "text": [
         "Među tvojim odgovorima postoji kontradiktornost. Pokušavaš da nastaviš da živiš na način na koji si {g:živeo|živela} do sada, iako se to kosi sa tvojim uverenjima.",
-        "Razumemo da može delovati teško promeniti navike, pogotovo u okruženju koje te navike smatra normalnim."
+        "Razumemo da može delovati teško promeniti navike, pogotovo u okruženju koje te navike smatra normalnim.",
+        {
+          "conditional": [
+            {
+              "when": { "vegan-society": "YES" },
+              "text": "Ponudili bismo ti okruženje koje podstiče i pomaže donošenju ispravne odluke."
+            }
+          ]
+        }
       ],
       "options": {
         "continue": "Nastavi"

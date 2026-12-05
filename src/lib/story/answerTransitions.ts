@@ -233,9 +233,14 @@ export function nextAfterCognitiveDissonanceStep(
   answers: Record<string, string> = {},
 ): AnswerDestination {
   if (stepId === CognitiveDissonanceStepId.Explanation) {
+    // Seven-days is about fearing others' reactions, which doesn't fit someone
+    // who'd use animals even if most people didn't (VeganSociety "Yes").
     return {
       type: 'step',
-      stepId: CognitiveDissonanceStepId.SevenDays,
+      stepId:
+        answers[StageId.VeganSociety] === AnswerId.YES
+          ? CognitiveDissonanceStepId.VeganChallenge
+          : CognitiveDissonanceStepId.SevenDays,
     };
   }
 

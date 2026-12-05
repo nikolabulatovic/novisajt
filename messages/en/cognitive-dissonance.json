@@ -4,7 +4,15 @@
       "id": "explanation",
       "text": [
         "There is a contradiction among your answers. You are trying to keep living the way you have lived so far, even though it clashes with your beliefs.",
-        "We understand that changing habits can feel hard, especially in an environment that treats those habits as normal."
+        "We understand that changing habits can feel hard, especially in an environment that treats those habits as normal.",
+        {
+          "conditional": [
+            {
+              "when": { "vegan-society": "YES" },
+              "text": "We would offer you an environment that encourages and helps you make the right decision."
+            }
+          ]
+        }
       ],
       "options": {
         "continue": "Continue"
