@@ -223,6 +223,13 @@ export default function JoinUs() {
     // AnswerOptions already faded the shell.
     if (currentStep < steps.length - 1) {
       const nextStepId = steps[currentStep + 1].id;
+      // Reset with the step change: the [currentStep] effect runs one frame
+      // late, and the next step's icons would show for that frame.
+      setShowAnswers(false);
+      setAnswersReady(false);
+      setShowActions(false);
+      setActionsVisible(false);
+      setShowContinue(false);
       setShellState({ isTransitioning: false, showContent: false });
       navigateToStage(StageId.JoinUs, nextStepId);
       schedule(() => {
@@ -336,8 +343,9 @@ export default function JoinUs() {
             />
           </StageTextSurface>
 
+          {/* Keyed by step: a reused node would fade out with the next step's icons inside. */}
           {!isCommunityStep(step) ? (
-            <div className="relative">
+            <div key={step.id} className="relative">
               {/* Always reserve icons + Dalje height so the copy does not jump. */}
               <div
                 className={`space-y-8 md:space-y-10 transition-opacity ease-out ${
@@ -414,7 +422,7 @@ export default function JoinUs() {
               ) : null}
             </div>
           ) : (
-            <div className="space-y-8 md:space-y-10">
+            <div key={step.id} className="space-y-8 md:space-y-10">
               {/* Same fade as the follow/share action icons (D-017). */}
               <div
                 className={`grid grid-cols-3 gap-3 sm:gap-6 transition-opacity ease-out ${
