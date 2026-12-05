@@ -3,11 +3,11 @@
     {
       "id": "explanation",
       "text": [
-        "Među tvojim odgovorima postoji kontradiktornost. Pokušavaš da nastaviš da živiš na način koji si {g:živeo|živela} do sada, iako se to kosi sa tvojim uverenjima.",
+        "Među tvojim odgovorima postoji kontradiktornost. Pokušavaš da nastaviš da živiš na način na koji si {g:živeo|živela} do sada, iako se to kosi sa tvojim uverenjima.",
         "Razumemo da može delovati teško promeniti navike, pogotovo u okruženju koje te navike smatra normalnim."
       ],
       "options": {
-        "continue": "Dalje"
+        "continue": "Nastavi"
       }
     },
     {
@@ -18,7 +18,7 @@
         "Jasno je da nije lako biti {g:drugačiji|drugačija} i da sredina utiče na nas i naše izbore. Zbog toga bismo ti ponudili okruženje koje podstiče i pomaže donošenju ispravne odluke."
       ],
       "options": {
-        "continue": "Dalje"
+        "continue": "Nastavi"
       }
     },
     {

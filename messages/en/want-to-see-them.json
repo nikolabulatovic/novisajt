@@ -18,7 +18,7 @@
     },
     {
       "id": "decline",
-      "text": ["Think about why you don't want to see"]
+      "text": ["Think about why you don't want to see."]
     }
   ],
   "next": "Continue"

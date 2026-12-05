@@ -5,7 +5,7 @@
     "Da li bi opravdanje koje daješ za taj izbor {g:smatrao|smatrala} dovoljnim kada bi ti {g:bio|bila} na njihovom mestu?"
   ],
   "options": {
-    "no": "Ne bi bio dovoljan",
-    "yes": "Bio bi dovoljan"
+    "no": "Ne bi bilo dovoljno",
+    "yes": "Bilo bi dovoljno"
   }
 }

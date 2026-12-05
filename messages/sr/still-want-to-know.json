@@ -6,13 +6,13 @@
           "when": {
             "q1": "act"
           },
-          "text": "Ranije si {g:rekao|rekla} da ti je važno da ne povređuješ druge svojim postupcima."
+          "text": "Ranije si {g:rekao|rekla} da ti je važno da ne ugrožavaš druge svojim postupcima."
         },
         {
           "when": {
             "q1": "admit"
           },
-          "text": "Ranije si {g:rekao|rekla} da ti je važno da ne lažeš sebe čak i kada je neprijatno."
+          "text": "Ranije si {g:rekao|rekla} da ti je važno da ne lažeš sebe, čak i kada je neprijatno."
         },
         {
           "when": {
@@ -24,7 +24,7 @@
           "when": {
             "q3": "act"
           },
-          "text": "Ranije si {g:rekao|rekla} da kada naiđeš na neku istinu koja bi zahtevala da promeniš svoj odnos sa okruženjem smatraš da je važno suočiti se sa njom čak iako je neprijatno."
+          "text": "Ranije si {g:rekao|rekla} da kada naiđeš na neku istinu koja bi zahtevala da promeniš svoj odnos sa okruženjem, smatraš da je važno suočiti se sa njom, čak i ako je neprijatno."
         }
       ]
     },
