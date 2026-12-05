@@ -8,11 +8,15 @@
         },
         {
           "when": { "q2": "act" },
-          "text": "Na početku si {g:rekao|rekla} da kada shvatiš da radiš nešto loše drugima ti gledaš kako to da promeniš."
+          "text": "Na početku si {g:rekao|rekla} da kada shvatiš da radiš nešto loše drugima, ti gledaš kako to da promeniš."
         },
         {
           "when": { "q3": "act" },
-          "text": "Na početku si {g:rekao|rekla} da kada saznaš neku istinu koja bi zahtevala da promeniš svoj odnos sa okruženjem smatraš da je važno suočiti se sa time iako je neprijatno."
+          "text": "Na početku si {g:rekao|rekla} da kada saznaš neku istinu koja bi zahtevala da promeniš svoj odnos sa okruženjem, smatraš da je važno suočiti se sa time iako je neprijatno."
+        },
+        {
+          "when": { "personal-question": "NO" },
+          "text": "Ranije si {g:rekao|rekla} da ti je bitno da budeš {g:pravedan|pravedna}, odnosno da ne ugrožavaš nevine. Ova nepravda se i dalje dešava."
         },
         {
           "when": {},

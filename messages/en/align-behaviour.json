@@ -15,6 +15,10 @@
           "text": "At the beginning you said that when you learn a truth that would require you to change your relationship with your surroundings, you consider it important to face it even if it's uncomfortable."
         },
         {
+          "when": { "personal-question": "NO" },
+          "text": "Earlier you said it matters to you to be just – that is, not to harm the innocent. This injustice is still happening."
+        },
+        {
           "when": {},
           "text": "At the beginning you said you would have been against major injustices when they were actually happening. This injustice is still happening."
         }

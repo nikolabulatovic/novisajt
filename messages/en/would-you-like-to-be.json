@@ -16,12 +16,7 @@
       "conditional": [
         {
           "when": {
-            "or": [
-              { "q1": "act" },
-              { "q2": "act" },
-              { "q3": "act" },
-              { "q2": "admit" }
-            ]
+            "or": [{ "q1": "act" }, { "q2": "act" }]
           },
           "text": "However, your answer now is that you would not have been against major injustices."
         },
