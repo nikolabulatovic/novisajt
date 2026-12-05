@@ -10,8 +10,8 @@
       "id": "who",
       "title": "Svetska zdravstvena organizacija (SZO)",
       "quotes": [
-        "Ishrana bogata biljnim namirnicama i sa manje namirnica životinjskog porekla povezala je sa boljim zdravstvenim ishodima i nižim rizikom od mnogih nezaraznih bolesti.",
-        "Dobro isplanirana vegetarijanska i veganska dijeta može biti nutritivno adekvatna, ali može zahtevati obraćanje pažnje na određene nutrijente."
+        "Generalno, kao deo zdravog načina života preporučuje se ishrana koja je pretežno biljna i siromašna solju, zasićenim mastima i dodatim šećerima. Takva ishrana se široko povezuje sa manjim rizikom od prerane smrti i pruža zaštitu od nezaraznih bolesti.",
+        "Za osobe koje radije ne konzumiraju neke ili većinu namirnica životinjskog porekla, zdravi i dobro isplanirani biljni obroci mogu obezbediti adekvatne nivoe mikronutrijenata."
       ],
       "linkUrl": "https://iris.who.int/server/api/core/bitstreams/f0fadbba-3ba7-4689-be95-63574cdff400/content"
     },
@@ -19,7 +19,7 @@
       "id": "ada",
       "title": "Američko dijetetičko udruženje i dijetetičari Kanade",
       "quotes": [
-        "Dobro isplanirana veganska i druge vrste vegetarijanske ishrane su prikladne za sve faze životnog ciklusa, uključujući trudnoću, dojenje, odojčad, detinjstvo i adolescenciju. Vegetarijanska ishrana nudi brojne nutritivne prednosti, uključujući niže nivoe zasićenih masti, holesterola i životinjskih proteina, kao i više nivoe ugljenih hidrata, vlakana, magnezijuma, kalijuma, folata i antioksidanata kao što su vitamini C i E i fitohemikalije."
+        "Dobro isplanirana veganska i druge vrste vegetarijanske ishrane su prikladne za sve faze životnog ciklusa, uključujući trudnoću, dojenje, period odojčeta, detinjstvo i adolescenciju. Vegetarijanska ishrana nudi brojne nutritivne prednosti, uključujući niže nivoe zasićenih masti, holesterola i životinjskih proteina, kao i više nivoe ugljenih hidrata, vlakana, magnezijuma, kalijuma, folata i antioksidanata kao što su vitamini C i E i fitohemikalije."
       ],
       "linkUrl": "https://www.sciencedirect.com/science/article/abs/pii/S0002822303002943"
     },
@@ -36,7 +36,7 @@
       "id": "malaysia",
       "title": "Ministarstvo zdravlja Malezije",
       "quotes": [
-        "…ishrana zasnovana na biljkama za sve starosne grupe… smernice prioritizuju promociju zdravlja i prevenciju bolesti, promovišući usvajanje ishrane zasnovane na biljkama za sve starosne grupe."
+        "…smernice prioritizuju promociju zdravlja i prevenciju bolesti, promovišući usvajanje ishrane zasnovane na biljkama za sve starosne grupe."
       ],
       "linkUrl": "https://hq.moh.gov.my/nutrition/wp-content/uploads/2024/08/01.Buku-MDGV-Web-_12.07.24.pdf"
     },
@@ -44,7 +44,7 @@
       "id": "israel",
       "title": "Ministarstvo zdravlja Izraela",
       "quotes": [
-        "Uravnotežena, zdrava i raznovrsna vegetarijanska ili veganska ishrana može zadovoljiti sve naše prehrambene potrebe od dojenačkog uzrasta do starosti, istovremeno dajući zdravstvene benefite."
+        "Uravnotežena, zdrava i raznovrsna vegetarijanska i veganska ishrana može zadovoljiti sve naše prehrambene potrebe od dojenačkog uzrasta do starosti, istovremeno dajući zdravstvene benefite."
       ],
       "linkUrl": "https://me.health.gov.il/en/parenting/raising-children/baby-nutrition/solid-food/vegetarian-vegan-feeding/"
     }

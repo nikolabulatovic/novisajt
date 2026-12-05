@@ -10,8 +10,8 @@
       "id": "who",
       "title": "World Health Organization (WHO)",
       "quotes": [
-        "Diets rich in plant-based foods and with fewer animal source foods are associated with improved health outcomes and a lower risk of many noncommunicable diseases.",
-        "Well-planned vegetarian and vegan diets can be nutritionally adequate, but may require attention to specific nutrients."
+        "Overall, a diet that is predominantly plant-based and low in salt, saturated fats and added sugars is recommended as part of a healthy lifestyle. Such diets are widely associated with a lower risk of premature mortality and offer protection against noncommunicable diseases (NCDs).",
+        "For individuals who prefer not to consume some or most animal foods, healthful and well-planned plant-based meals can provide adequate levels of micronutrients."
       ],
       "linkUrl": "https://iris.who.int/server/api/core/bitstreams/f0fadbba-3ba7-4689-be95-63574cdff400/content"
     },
@@ -36,15 +36,15 @@
       "id": "malaysia",
       "title": "Ministry of Health Malaysia",
       "quotes": [
-        "…plant-based diets for all age groups… the dietary guideline prioritises health promotion and disease prevention, promoting the adoption of plant-based diets for all age groups."
+        "…the dietary guideline prioritises health promotion and disease prevention, promoting the adoption of plant-based diets for all age groups."
       ],
       "linkUrl": "https://hq.moh.gov.my/nutrition/wp-content/uploads/2024/08/01.Buku-MDGV-Web-_12.07.24.pdf"
     },
     {
       "id": "israel",
-      "title": "Ministry of Health Israel",
+      "title": "Israel Ministry of Health",
       "quotes": [
-        "A balanced, healthy and diverse vegetarian or vegan diet can satisfy all our dietary requirements from infancy to old age, while also providing health benefits."
+        "A balanced, healthy and diverse vegetarian and vegan diet can satisfy all our dietary requirements from infancy to old age, while also providing health benefits."
       ],
       "linkUrl": "https://me.health.gov.il/en/parenting/raising-children/baby-nutrition/solid-food/vegetarian-vegan-feeding/"
     }
