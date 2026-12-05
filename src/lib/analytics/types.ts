@@ -21,6 +21,8 @@ export type AnalyticsClient = {
   ) => void;
   /** Sticky super-properties on subsequent events. */
   register: (properties: AnalyticsProperties) => void;
+  /** Current value of a sticky super-property, if the backend keeps one. */
+  getSuperProperty: (name: string) => unknown;
   setPersonProperties: (
     properties: AnalyticsProperties,
     options?: { once?: boolean },

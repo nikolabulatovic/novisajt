@@ -7,6 +7,7 @@ import {
   isShareChannel,
   shareHref,
   shareText,
+  withCampaign,
 } from './share';
 
 const url = 'https://novisajt.vercel.app/en';
@@ -56,6 +57,28 @@ describe('channel kinds', () => {
     expect(isAppSchemeChannel('viber')).toBe(true);
     expect(isAppSchemeChannel('messenger')).toBe(true);
     expect(isAppSchemeChannel('whatsapp')).toBe(false);
+  });
+});
+
+describe('withCampaign', () => {
+  it('leaves the URL alone without a campaign', () => {
+    expect(withCampaign(url, undefined)).toBe(url);
+    expect(withCampaign(url, '')).toBe(url);
+  });
+
+  it('adds utm_campaign to locale and root URLs', () => {
+    expect(withCampaign(url, 'spring_ig')).toBe(
+      'https://novisajt.vercel.app/en?utm_campaign=spring_ig',
+    );
+    expect(withCampaign('https://novisajt.vercel.app', 'spring_ig')).toBe(
+      'https://novisajt.vercel.app/?utm_campaign=spring_ig',
+    );
+  });
+
+  it('encodes the campaign value', () => {
+    const tagged = new URL(withCampaign(url, 'a&b c'));
+    expect(tagged.searchParams.get('utm_campaign')).toBe('a&b c');
+    expect(tagged.searchParams.size).toBe(1);
   });
 });
 

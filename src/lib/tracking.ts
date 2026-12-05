@@ -62,6 +62,17 @@ export function registerCampaignFromUrl(
   );
 }
 
+/**
+ * The visitor's latest `utm_campaign` (the sticky super property, not the
+ * first-touch `initial_utm_campaign`), if they have one.
+ */
+export function registeredCampaign(
+  analytics: AnalyticsClient | undefined,
+): string | undefined {
+  const campaign = analytics?.getSuperProperty('utm_campaign');
+  return typeof campaign === 'string' && campaign ? campaign : undefined;
+}
+
 /** Sticky locale (`sr` / `en`) on all subsequent events for this session. */
 export function registerLocale(
   analytics: AnalyticsClient | undefined,

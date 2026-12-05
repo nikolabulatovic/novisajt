@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 
 import { useLocale } from 'next-intl';
 
-import { siteUrlForLocale } from '@/src/constants/site';
 import { STORY_STAGE_TEXT_TONE_CLASS } from '@/src/constants/storyStageTokens';
 import { StageId, useNavigation } from '@/src/contexts/NavigationContext';
 import { useStoryFlow } from '@/src/contexts/StoryFlowContext';
 import { useGenderedTranslations } from '@/src/hooks/useGenderedTranslations';
 import { useResolvedBackgroundImage } from '@/src/hooks/useResolvedBackgroundImage';
 import { useScheduledTimeouts } from '@/src/hooks/useScheduledTimeouts';
+import { useShareUrl } from '@/src/hooks/useShareUrl';
 import { useSkipStoryPacing } from '@/src/hooks/useSkipStoryPacing';
 import { useTracking } from '@/src/hooks/useTracking';
 import { AnswerId } from '@/src/lib/answerIds';
@@ -141,6 +141,7 @@ function FollowAction({
 
 export default function JoinUs() {
   const locale = useLocale();
+  const shareUrl = useShareUrl(locale);
   const { t, raw, gender } = useGenderedTranslations(StageId.JoinUs);
   const { currentStepId, navigateToStage } = useNavigation();
   const { trackCommunityCtaClicked, trackShareClicked, trackFollowClicked } =
@@ -383,7 +384,7 @@ export default function JoinUs() {
               >
                 {step.id === 'share' ? (
                   <JoinUsShareActions
-                    url={siteUrlForLocale(locale)}
+                    url={shareUrl}
                     message={step.message ?? ''}
                     labels={step.actions}
                     copiedLabel={step.copied ?? ''}

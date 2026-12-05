@@ -36,6 +36,11 @@ export function createPostHogAnalyticsClient(
       posthog.register(properties);
     },
 
+    getSuperProperty(name) {
+      // Persisted across visits; undefined until PostHog has loaded.
+      return posthog.get_property(name);
+    },
+
     setPersonProperties(properties, options) {
       if (options?.once) {
         posthog.people.set_once(properties);

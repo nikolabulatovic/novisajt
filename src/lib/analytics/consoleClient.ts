@@ -1,6 +1,12 @@
-import type { AnalyticsClient } from '@/src/lib/analytics/types';
+import type {
+  AnalyticsClient,
+  AnalyticsProperties,
+} from '@/src/lib/analytics/types';
 
 const PREFIX = '[analytics]';
+
+/** What `register` was given this tab, so reads behave like PostHog's. */
+const superProperties: AnalyticsProperties = {};
 
 /** Logs every call — local testing without PostHog. */
 export const consoleAnalyticsClient: AnalyticsClient = {
@@ -13,7 +19,12 @@ export const consoleAnalyticsClient: AnalyticsClient = {
   },
 
   register(properties) {
+    Object.assign(superProperties, properties);
     console.log(PREFIX, 'register', properties);
+  },
+
+  getSuperProperty(name) {
+    return superProperties[name];
   },
 
   setPersonProperties(properties, options) {

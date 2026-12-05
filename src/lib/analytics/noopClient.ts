@@ -4,6 +4,7 @@ import type { AnalyticsClient } from '@/src/lib/analytics/types';
 export const noopAnalyticsClient: AnalyticsClient = {
   capture: () => {},
   register: () => {},
+  getSuperProperty: () => undefined,
   setPersonProperties: () => {},
   ensureSessionRecording: () => {},
 };

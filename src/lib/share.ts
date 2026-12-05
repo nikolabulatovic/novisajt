@@ -58,6 +58,20 @@ export function isAppSchemeChannel(
   return channel === 'viber' || channel === 'messenger';
 }
 
+/**
+ * Tags a share link with the sharer's `utm_campaign`, so the visits it brings
+ * count toward the same campaign. No campaign: the URL is left as is.
+ */
+export function withCampaign(
+  url: string,
+  campaign: string | undefined,
+): string {
+  if (!campaign) return url;
+  const tagged = new URL(url);
+  tagged.searchParams.set('utm_campaign', campaign);
+  return tagged.toString();
+}
+
 /** Text pasted into chats when there is no prefill URL (Instagram). */
 export function shareText(url: string, message: string): string {
   return message ? `${message}\n${url}` : url;
